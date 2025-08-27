@@ -1,0 +1,3503 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RegisterDescription ModelName="SensorPTCXP" VendorName="CAMYU" ToolTip="SensorPTCXP"
+	StandardNameSpace="GEV" SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0"
+	MajorVersion="1" MinorVersion="0" SubMinorVersion="0"
+	ProductGuid="D3393968-3B7A-4E11-BD50-77ACF0B75180"
+	VersionGuid="367604D3-9237-436C-87C8-FB399396ECF3"
+	xmlns="http://www.genicam.org/GenApi/Version_1_1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.genicam.org/GenApi/Version_1_1 ./GenApiSchema_Version_1_1.xsd">
+
+	<!-- ******************************************************************* -->
+	<!-- Root categories                                                     -->
+	<!-- ******************************************************************* -->
+	<Group Comment="RootCategory">
+		<Category Name="Root" NameSpace="Standard">
+			<Visibility>Beginner</Visibility>
+			<ImposedAccessMode>RO</ImposedAccessMode>
+			<!-- <pFeature>DEVICE_BASIC_INFO</pFeature> -->
+			<pFeature>DeviceConfig</pFeature>
+			<pFeature>SpecialFeatures</pFeature>
+		</Category>
+	</Group>
+
+	<Group Comment="SpecialFeatures">
+		<Category Name="SpecialFeatures">
+			<Visibility>Invisible</Visibility>
+			<pFeature>TLParamsLocked</pFeature>
+		</Category>
+		<Integer Name="TLParamsLocked" NameSpace="Standard">
+			<ToolTip>Used by the Transport Layer to prevent critical features from changing during acquisition.</ToolTip>
+			<Description>Used by the Transport Layer to prevent critical features from changing during acquisition.</Description>
+			<Visibility>Invisible</Visibility>
+			<Value>0</Value>
+			<Min>0</Min>
+			<Max>1</Max>
+		</Integer>
+	</Group>
+	
+
+	
+	<Category Name="DEVICE_BASIC_INFO" NameSpace="Standard">
+		<DisplayName>组件基本参数信息</DisplayName>
+		<Visibility>Guru</Visibility>
+		<ImposedAccessMode>RO</ImposedAccessMode>
+		<pFeature>IMAGE_WIDTH</pFeature>
+		<pFeature>IMAGE_HEIGHT</pFeature>
+		<pFeature>IMAGE_FORMAT</pFeature>
+		<pFeature>IMAGE_DATA_WIDTH</pFeature>
+	</Category>
+	<!--IMAGE_WIDTH-->
+	<IntSwissKnife Name="IMAGE_WIDTH">
+		<Description>IMAGE_WIDTH</Description>
+		<DisplayName>IMAGE_WIDTH</DisplayName>
+		<pVariable Name="Cam_Img_Sze">Cam_Img_SzeReg</pVariable>
+		<Formula><![CDATA[ Cam_Img_Sze&0xFFFF ]]></Formula>
+	</IntSwissKnife>
+	<!--IMAGE_HEIGHT-->
+	<IntSwissKnife Name="IMAGE_HEIGHT">
+		<Description>IMAGE_HEIGHT</Description>
+		<DisplayName>IMAGE_HEIGHT</DisplayName>
+		<pVariable Name="Cam_Img_Sze">Cam_Img_SzeReg</pVariable>
+		<Formula><![CDATA[ (Cam_Img_Sze>>16)&0xFFFF ]]></Formula>
+	</IntSwissKnife>
+	<IntReg Name="Cam_Img_SzeReg" NameSpace="Standard">
+		<Address>0x00006078</Address>
+		<Length>4</Length>
+		<AccessMode>RW</AccessMode>
+		<pPort>Device</pPort>
+		<Cachable>NoCache</Cachable>
+		<pInvalidator>ModeReg</pInvalidator>
+		<pInvalidator>WidthReg</pInvalidator>
+		<pInvalidator>HeightReg</pInvalidator>
+		<pInvalidator>BIN_XReg</pInvalidator>
+		<pInvalidator>BIN_YReg</pInvalidator>
+		<pInvalidator>DEC_XReg</pInvalidator>
+		<pInvalidator>DEC_YReg</pInvalidator>
+		<Sign>Unsigned</Sign>
+		<Endianess>LittleEndian</Endianess>
+	</IntReg>
+
+	<!--IMAGE_FORMAT-->
+	<Integer NameSpace="Standard" Name="IMAGE_FORMAT">
+		<ToolTip>Enable setting of camera's acquisition framerate</ToolTip>
+		<Description>IMAGE_FORMAT</Description>
+		<DisplayName>IMAGE_FORMAT</DisplayName>
+		<ImposedAccessMode>RO</ImposedAccessMode>
+		<Value>0</Value>
+		<Representation>PureNumber</Representation>
+	</Integer>
+
+	<!--IMAGE_DATA_WIDTH-->
+	<IntSwissKnife Name="IMAGE_DATA_WIDTH">
+		<Description>IMAGE_DATA_WIDTH</Description>
+		<DisplayName>IMAGE_DATA_WIDTH</DisplayName>
+		<pVariable Name="CAMERALINK_DATA_WIDTH">CAMERALINK_DATA_WIDTHReg</pVariable>
+		<Formula><![CDATA[ (CAMERALINK_DATA_WIDTH*2)+8 ]]></Formula>
+	</IntSwissKnife>
+	
+<Group Comment="Transport_Layer_Control">
+		<Category Name="Transport_Layer_Control" NameSpace="Standard">
+			<DisplayName>Transport_Layer_Control</DisplayName>
+			<Visibility>Guru</Visibility>
+			<ImposedAccessMode>RO</ImposedAccessMode>
+			<pFeature>CAMERALINK_PIXBITSIZE</pFeature>
+			<pFeature>CAMERALINK_TAP</pFeature>
+		</Category>
+
+		<!--CAMERALINK_DATA_WIDTH-->
+		<Enumeration Name="CAMERALINK_PIXBITSIZE">
+			<Description>CameralinkDataWidth</Description>
+			<DisplayName>CameralinkDataWidth</DisplayName>
+			<Visibility>Guru</Visibility>
+			<ImposedAccessMode>RW</ImposedAccessMode>
+			<EnumEntry Name="8bit">
+				<DisplayName>8bit</DisplayName>
+				<Value>0x00</Value>
+			</EnumEntry>
+			<EnumEntry Name="10bit">
+				<DisplayName>10bit</DisplayName>
+				<Value>0x01</Value>
+			</EnumEntry>
+			<EnumEntry Name="12bit">
+				<DisplayName>12bit</DisplayName>
+				<Value>0x02</Value>
+			</EnumEntry>
+			<EnumEntry Name="14bit">
+				<DisplayName>14bit</DisplayName>
+				<Value>0x03</Value>
+			</EnumEntry>
+			<!-- <EnumEntry Name="16bit"> -->
+				<!-- <DisplayName>16bit</DisplayName> -->
+				<!-- <Value>0x04</Value> -->
+			<!-- </EnumEntry> -->
+			<pValue>CAMERALINK_DATA_WIDTHReg</pValue>
+		</Enumeration>
+		<IntReg Name="CAMERALINK_DATA_WIDTHReg" NameSpace="Standard">
+			<Address>0x00000100</Address>
+			<Length>4</Length>
+			<AccessMode>RW</AccessMode>
+			<pPort>Device</pPort>
+			<Cachable>NoCache</Cachable>
+			<Sign>Unsigned</Sign>
+			<Endianess>LittleEndian</Endianess>
+		</IntReg>
+		<!--CAMERALINK_TAP-->
+		<Enumeration Name="CAMERALINK_TAP">
+			<Description>CameraLinkTap</Description>
+			<DisplayName>CameraLinkTap</DisplayName>
+			<Visibility>Guru</Visibility>
+			<ImposedAccessMode>RW</ImposedAccessMode>
+			<EnumEntry Name="Reserve(单tap)">
+				<DisplayName>Reserve(单tap)</DisplayName>
+				<Value>0x06</Value>
+			</EnumEntry>
+			<EnumEntry Name="单Tap">
+				<DisplayName>单Tap</DisplayName>
+				<Value>0x05</Value>
+			</EnumEntry>
+			<EnumEntry Name="双Tap">
+				<DisplayName>双Tap</DisplayName>
+				<Value>0x00</Value>
+			</EnumEntry>
+			<EnumEntry Name="三Tap">
+				<DisplayName>三Tap</DisplayName>
+				<Value>0x01</Value>
+			</EnumEntry>
+			<EnumEntry Name="四Tap">
+				<DisplayName>四Tap</DisplayName>
+				<Value>0x02</Value>
+			</EnumEntry>
+			<!-- <EnumEntry Name="六Tap"> -->
+				<!-- <DisplayName>六Tap</DisplayName> -->
+				<!-- <Value>0x07</Value> -->
+			<!-- </EnumEntry> -->
+			<!-- <EnumEntry Name="八Tap"> -->
+				<!-- <DisplayName>八Tap</DisplayName> -->
+				<!-- <Value>0x03</Value> -->
+			<!-- </EnumEntry> -->
+			<!-- <EnumEntry Name="十Tap"> -->
+				<!-- <DisplayName>十Tap</DisplayName> -->
+				<!-- <Value>0x04</Value> -->
+			<!-- </EnumEntry> -->
+			<pValue>CAMERALINK_TAPREg</pValue>
+		</Enumeration>
+		<IntReg Name="CAMERALINK_TAPREg" NameSpace="Standard">
+			<Address>0x00000104</Address>
+			<Length>4</Length>
+			<AccessMode>RO</AccessMode>
+			<pPort>Device</pPort>
+			<Cachable>NoCache</Cachable>
+			<Sign>Unsigned</Sign>
+			<Endianess>LittleEndian</Endianess>
+		</IntReg>
+	</Group>
+	<Group Comment="DeviceConfig">
+		<Category Name="DeviceConfig" NameSpace="Standard">
+			<DisplayName>设备参数控制</DisplayName>
+			<Visibility>Beginner</Visibility>
+			<ImposedAccessMode>RO</ImposedAccessMode>
+			<pFeature>Device_Control</pFeature>	
+			<pFeature>Transport_Layer_Control</pFeature>			
+			<pFeature>Image_Format_Control</pFeature>
+			<pFeature>AcquisitionControl</pFeature>
+			<pFeature>Analog_Control</pFeature>
+			<pFeature>Digital_IO_Control</pFeature>
+			<pFeature>DataCorrection</pFeature>
+			<pFeature>AutoGainAndAutoExposure</pFeature>
+			<pFeature>User_Set_Control</pFeature>
+			<!-- <pFeature>Vendor_Specific</pFeature> -->
+			<!-- <pFeature>Debug_Function</pFeature> -->
+		</Category>
+
+		<Group Comment="SubCategories">
+			<Group Comment="Device_Control">
+				<Category Name="Device_Control" NameSpace="Standard">
+					<DisplayName>设备信息</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>DeviceVendorName</pFeature>
+					<pFeature>DeviceModelName</pFeature>
+					<pFeature>DeviceFirmwareVersion</pFeature>
+					<pFeature>DeviceFirmwareBuildTime</pFeature>
+					<pFeature>DeviceFPGAVersion</pFeature>
+					<pFeature>DeviceFPGABuildTime</pFeature>
+					<pFeature>DeviceXMLVersion</pFeature>
+					<pFeature>DeviceUserID</pFeature>
+					<pFeature>DeviceTemperature</pFeature>
+					<pFeature>SensorTemperature</pFeature>
+				</Category>
+			</Group>
+			<!--DeviceVendorName-->
+			<String NameSpace="Standard" Name="DeviceVendorName">
+				<!--参数名称-->
+				<ToolTip>Model of the Vendor.</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceVendorName</Description>
+				<!--参数描述-->
+				<DisplayName>设备厂家</DisplayName>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<!--参数显示名称-->
+				<Value>Camyu</Value>
+			</String>
+			<!--DeviceModelName-->
+			<Enumeration NameSpace="Standard" Name="DeviceModelName">
+				<ToolTip>DeviceModelName</ToolTip>
+				<Description>DeviceModelName</Description>
+				<DisplayName>设备型号</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<EnumEntry Name="SAP-0032SW-U3">
+					<DisplayName>SAP-0032SW-U3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x28</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0035SW-U3">
+					<DisplayName>SAP-0035SW-U3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x29</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0034SW-CL">
+					<DisplayName>SAP-0034SW-CL</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2A</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0033SW-U3">
+					<DisplayName>SAP-0033SW-U3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2B</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0036SW-U3-H">
+					<DisplayName>SAP-0036SW-U3-H</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2C</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0037SW-MIPI">
+					<DisplayName>SAP-0037SW-MIPI</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2D</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0038SW-CL-H">
+					<DisplayName>SAP-0038SW-CL-H</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2E</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0039SW-U3-T">
+					<DisplayName>SAP-0039SW-U3-T</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x2F</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0130VSW-CL">
+					<DisplayName>SAP-0130VSW-Cl</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x30</Value>
+				</EnumEntry>
+				<EnumEntry Name="SAP-0130VSW-U3">
+					<DisplayName>SAP-0130VSW-U3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x31</Value>
+				</EnumEntry>
+				<pValue>DeviceModelNameReg</pValue>
+			</Enumeration>
+			<IntReg Name="DeviceModelNameReg" NameSpace="Standard">
+				<Address>0x0000603C</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<!--DeviceFirmwareVersion-->
+			<Integer NameSpace="Standard" Name="DeviceFirmwareVersion">
+				<!--参数名称-->
+				<ToolTip>Version of the embedded program in the device.</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceFirmwareVersion</Description>
+				<!--参数描述-->
+				<DisplayName>固件版本号</DisplayName>
+				<!--参数显示名称-->
+				<pValue>DeviceFirmwareVersionReg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="DeviceFirmwareVersionReg" NameSpace="Standard">
+				<Address>0x00006004</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+			
+			<!--DeviceFirmwareVersion-->
+			<Integer NameSpace="Standard" Name="DeviceFirmwareBuildTime">
+				<!--参数名称-->
+				<ToolTip>DeviceFirmwareBuildTime</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceFirmwareBuildTime</Description>
+				<!--参数描述-->
+				<DisplayName>固件编译日期</DisplayName>
+				<!--参数显示名称-->
+				<pValue>DeviceFirmwareBuildTimeREg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="DeviceFirmwareBuildTimeREg" NameSpace="Standard">
+				<Address>0x00006000</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--DeviceFPGAVersion-->
+			<Integer NameSpace="Standard" Name="DeviceFPGAVersion">
+				<!--参数名称-->
+				<ToolTip>Version of the FPGA program in the device.</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceFPGAVersion</Description>
+				<!--参数描述-->
+				<DisplayName>DeviceFPGAVersion</DisplayName>
+				<!--参数显示名称-->
+				<Visibility>Guru</Visibility>
+				<pValue>DeviceFPGAVersionReg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="DeviceFPGAVersionReg" NameSpace="Standard">
+				<Address>0x00006008</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+			
+			<!--DeviceFPGABuildTime-->
+			<Integer NameSpace="Standard" Name="DeviceFPGABuildTime">
+				<!--参数名称-->
+				<ToolTip>DeviceFPGABuildTime</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceFPGABuildTime</Description>
+				<!--参数描述-->
+				<DisplayName>DeviceFPGABuildTime</DisplayName>
+				<!--参数显示名称-->
+				<Visibility>Guru</Visibility>
+				<pValue>DeviceFPGABuildTimeReg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="DeviceFPGABuildTimeReg" NameSpace="Standard">
+				<Address>0x00006038</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+			<!--DeviceXMLVersion-->
+			<Integer NameSpace="Standard" Name="DeviceXMLVersion">
+				<!--参数名称-->
+				<ToolTip>Version of the XML</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceXMLVersion</Description>
+				<!--参数描述-->
+				<DisplayName>DeviceXMLVersion</DisplayName>
+				<!--参数显示名称-->
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>				
+				<Value>103</Value>
+			</Integer>
+	
+
+			<!--DeviceUserID-->
+			<Integer NameSpace="Standard" Name="DeviceUserID">
+				<!--参数名称-->
+				<ToolTip>User-programmable device identifier.</ToolTip>
+				<!--参数提示信息-->
+				<Description>DeviceUserID</Description>
+				<!--参数描述-->
+				<DisplayName>设备序列号</DisplayName>
+				<!--参数显示名称-->
+				<Visibility>Beginner</Visibility>				
+				<pValue>DeviceUserIDReg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="DeviceUserIDReg" NameSpace="Standard">
+				<Address>0x00007060</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--DeviceTemperature-->
+			<Float NameSpace="Standard" Name="DeviceTemperature">
+				<ToolTip>Device temperature in degrees Celsius (C).</ToolTip>
+				<Description>DeviceTemperature</Description>
+				<DisplayName>DeviceTemperature</DisplayName>
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<pValue>DeviceTemperatureReg</pValue>
+			</Float>
+			<FloatReg Name="DeviceTemperatureReg" NameSpace="Standard">
+				<Address>0x00000610</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<PollingTime>500</PollingTime>
+				<Endianess>LittleEndian</Endianess>
+			</FloatReg>
+			
+			<!--SensorTemperature-->
+			<Float NameSpace="Standard" Name="SensorTemperature">
+				<ToolTip>Sensor temperature in degrees Celsius (C).</ToolTip>
+				<Description>SensorTemperature</Description>
+				<DisplayName>SensorTemperature</DisplayName>
+				<Visibility>Guru</Visibility>	
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<pValue>SensorTemperatureReg</pValue>
+			</Float>
+			<FloatReg Name="SensorTemperatureReg" NameSpace="Standard">
+				<Address>0x00000614</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<PollingTime>500</PollingTime>
+				<Endianess>LittleEndian</Endianess>
+			</FloatReg>
+
+		</Group>
+
+		<Group Comment="SubCategories">
+			<Group Comment="User_Set_Control">
+				<Category Name="User_Set_Control" NameSpace="Standard">
+					<DisplayName>参数组管理</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<ImposedAccessMode>RW</ImposedAccessMode>
+					<pFeature>UserSetSelector</pFeature>
+					<pFeature>UserSetLoad</pFeature>
+					<pFeature>UserSetSave</pFeature>
+					<pFeature>UserSetDefault</pFeature>
+					<pFeature>UserSetDelete</pFeature>
+					<!-- <pFeature>UserSetSaveDefault</pFeature> -->
+				</Category>
+			</Group>
+			<!--UserSetSelector-->
+			<Enumeration NameSpace="Standard" Name="UserSetSelector">
+				<ToolTip>This feature Selects the feature User Set to load, save or configure.</ToolTip>
+				<Description>UserSetSelector</Description>
+				<DisplayName>参数组选择</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<EnumEntry Name="Default">
+					<DisplayName>Default</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000000</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet0">
+					<DisplayName>UserSet0</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000001</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet1">
+					<DisplayName>UserSet1</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000002</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet2">
+					<DisplayName>UserSet2</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000003</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet3">
+					<DisplayName>UserSet3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000004</Value>
+				</EnumEntry>
+				<pValue>UserSetSelectorReg</pValue>
+			</Enumeration>
+			<IntReg Name="UserSetSelectorReg" NameSpace="Standard">
+				<Address>0x00006060</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--UserSetLoad-->
+			<Command NameSpace="Standard" Name="UserSetLoad">
+				<ToolTip>Loads the User Set specified by UserSetSelector to the device and makes it active.</ToolTip>
+				<Description>UserSetLoad</Description>
+				<DisplayName>加载参数组</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>UserSetLoadReg</pValue>
+				<CommandValue>0x1</CommandValue>
+			</Command>
+			<IntReg Name="UserSetLoadReg" NameSpace="Standard">
+				<Address>0x00006064</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--UserSetSave-->
+			<Command NameSpace="Standard" Name="UserSetSave">
+				<ToolTip>Save the User Set specified by UserSetSelector to the non-volatile memory of the device.</ToolTip>
+				<Description>UserSetSave</Description>
+				<DisplayName>保存参数组</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>UserSetSaveReg</pValue>
+				<CommandValue>0x1</CommandValue>
+			</Command>
+			<IntReg Name="UserSetSaveReg" NameSpace="Standard">
+				<Address>0x00006068</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<!--UserSetDelete-->
+			<Enumeration NameSpace="Standard" Name="UserSetDelete">
+				<ToolTip>Delete the specified User Set to the non-volatile memory of the device.</ToolTip>
+				<Description>UserSetDelete</Description>
+				<DisplayName>删除参数组</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<EnumEntry Name="PleaseSelect">
+					<DisplayName>PleaseSelect</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000005</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet0">
+					<DisplayName>UserSet0</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000001</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet1">
+					<DisplayName>UserSet1</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000002</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet2">
+					<DisplayName>UserSet2</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000003</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet3">
+					<DisplayName>UserSet3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000004</Value>
+				</EnumEntry>
+				<pValue>UserSetDeleteReg</pValue>
+			</Enumeration>
+			<IntReg Name="UserSetDeleteReg" NameSpace="Standard">
+				<Address>0x0000606C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--UserSetDefault-->
+			<Enumeration NameSpace="Standard" Name="UserSetDefault">
+				<ToolTip>Selects the feature User Set to load and make active by default when the device is reset.</ToolTip>
+				<Description>UserSetDefault</Description>
+				<DisplayName>默认组设置</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<EnumEntry Name="UserSet0">
+					<DisplayName>UserSet0</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000001</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet1">
+					<DisplayName>UserSet1</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000002</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet2">
+					<DisplayName>UserSet2</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000003</Value>
+				</EnumEntry>
+				<EnumEntry Name="UserSet3">
+					<DisplayName>UserSet3</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000004</Value>
+				</EnumEntry>
+				<EnumEntry Name="Default">
+					<DisplayName>Default</DisplayName>
+					<Visibility>Invisible</Visibility>
+					<Value>0x00000000</Value>
+				</EnumEntry>
+				<pValue>UserSetDefaultReg</pValue>
+			</Enumeration>
+			<IntReg Name="UserSetDefaultReg" NameSpace="Standard">
+				<Address>0x00005000</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+			<!--UserSetSaveDefault-->
+			<Command NameSpace="Standard" Name="UserSetSaveDefault">
+				<ToolTip>Save the set to default UserSet.</ToolTip>
+				<Description>UserSetSaveDefault</Description>
+				<DisplayName>UserSetSaveDefault</DisplayName>
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>UserSetSaveDefaultReg</pValue>
+				<CommandValue>0x4567</CommandValue>
+			</Command>
+			<IntReg Name="UserSetSaveDefaultReg" NameSpace="Standard">
+				<Address>0x00005004</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+		</Group>
+
+		<Group Comment="SubCategories">
+			<Group Comment="Image_Format_Control">
+				<Category Name="Image_Format_Control" NameSpace="Standard">
+					<DisplayName>图像格式控制</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<ImposedAccessMode>RW</ImposedAccessMode>
+					<pFeature>Width</pFeature>
+					<pFeature>Height</pFeature>
+					<pFeature>OffsetX</pFeature>
+					<pFeature>OffsetY</pFeature>
+					<pFeature>Mode</pFeature>
+					<pFeature>TestPattern</pFeature>
+					<pFeature>TestPatternGreyValue</pFeature>
+					<pFeature>Readout_Format</pFeature>
+					<!-- <pFeature>SlaveAOI</pFeature> -->
+				</Category>
+			</Group>
+			<!--OffsetX-->
+			<Integer NameSpace="Standard" Name="OffsetX">
+				<ToolTip>Horizontal offset from the origin to the region of interest (in pixels).</ToolTip>
+				<Description>OffsetX</Description>
+				<DisplayName>OffsetX</DisplayName>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>OffsetXReg</pValue>
+				<Min>0</Min>
+				<pMax>OffsetXMaxExpr</pMax>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="OffsetXReg" NameSpace="Standard">
+				<Address>0x00000014</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>ModeReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+			<IntSwissKnife Name="OffsetXMaxExpr">
+					<pVariable Name="VAR_WIDTH">WidthReg</pVariable>
+					<Formula>640-VAR_WIDTH</Formula>
+			</IntSwissKnife>
+			<!--OffsetY-->
+			<Integer NameSpace="Standard" Name="OffsetY">
+				<ToolTip>Horizontal offset from the origin to the region of interest (in pixels).</ToolTip>
+				<Description>OffsetY</Description>
+				<DisplayName>OffsetY</DisplayName>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>OffsetYReg</pValue>
+				<Min>0</Min>
+				<pMax>OffsetYMaxExpr</pMax>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="OffsetYReg" NameSpace="Standard">
+				<Address>0x0000001C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>ModeReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntSwissKnife Name="OffsetYMaxExpr">
+					<pVariable Name="VAR_HEIGHT">HeightReg</pVariable>
+					<Formula>512-VAR_HEIGHT</Formula>
+			</IntSwissKnife>
+			<!--Width-->
+			<Integer NameSpace="Standard" Name="Width">
+				<ToolTip>Width of the image provided by the device (in pixels).</ToolTip>
+				<Description>Width</Description>
+				<DisplayName>图像宽度</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>WidthReg</pValue>
+				<Min>32</Min>
+				<Max>640</Max>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="WidthReg" NameSpace="Standard">
+				<Address>0x00000018</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>ModeReg</pInvalidator>
+				<pInvalidator>OffsetXReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<!--Height-->
+			<Integer NameSpace="Standard" Name="Height">
+				<ToolTip>Height of the image provided by the device (in pixels).</ToolTip>
+				<Description>Height</Description>
+				<DisplayName>图像高度</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>HeightReg</pValue>
+				<Min>32</Min>
+				<Max>512</Max>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="HeightReg" NameSpace="Standard">
+				<Address>0x00000020</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>ModeReg</pInvalidator>
+				<pInvalidator>OffsetYReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<!--Mode-->
+			<Enumeration Name="Mode">
+				<Description>Mode</Description>
+				<DisplayName>Mode</DisplayName>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<EnumEntry Name="All_Pixels">
+					<DisplayName>All_Pixels</DisplayName>
+					<Value>0x00</Value>
+				</EnumEntry>
+				<EnumEntry Name="Faster_Frame_Rate">
+					<DisplayName>Faster_Frame_Rate</DisplayName>
+					<Value>0x01</Value>
+				</EnumEntry>
+				<!-- <EnumEntry Name="Keep_Frame_Rate"> -->
+					<!-- <DisplayName>Keep_Frame_Rate</DisplayName> -->
+					<!-- <Value>0x02</Value> -->
+				<!-- </EnumEntry> -->
+				<pValue>ModeReg</pValue>
+			</Enumeration>
+			<IntReg Name="ModeReg" NameSpace="Standard">
+				<Address>0x00000010</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="TestPattern" NameSpace="Standard">
+				<ToolTip>Selects the type of test pattern that is generated by the device as image source.</ToolTip>
+				<Description>Selects the type of test pattern that is generated by the device as image source.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="Off" NameSpace="Standard">
+					<ToolTip>Image is coming from the sensor.</ToolTip>
+					<Description>Image is coming from the sensor.</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="BwCheckerBoard" NameSpace="Custom">
+					<ToolTip>A black and white checkerboard pattern</ToolTip>
+					<Description>A black and white checkerboard pattern</Description>
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="Grey" NameSpace="Custom">
+					<ToolTip>A uniformly dark gray image. User can set the value.</ToolTip>
+					<Description>A uniformly dark gray image. User can set the value.</Description>
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="TapSegmented" NameSpace="Custom">
+					<ToolTip>An image segmented by each tap output</ToolTip>
+					<Description>An image segmented by each tap output.</Description>
+					<Value>3</Value>
+				</EnumEntry>
+				<EnumEntry Name="GreyHorizontalRamp" NameSpace="Standard">
+					<ToolTip>Image is filled horizontally with an image that goes from the darkest possible value to the brightest.</ToolTip>
+					<Description>Image is filled horizontally with an image that goes from the darkest possible value to the brightest.</Description>
+					<Value>4</Value>
+				</EnumEntry>
+				<EnumEntry Name="GreyVerticalRamp" NameSpace="Standard">
+					<ToolTip>Image is filled vertically with an image that goes from the darkest possible value to the brightest.</ToolTip>
+					<Description>Image is filled vertically with an image that goes from the darkest possible value to the brightest.</Description>
+					<Value>5</Value>
+				</EnumEntry>
+				<EnumEntry Name="HorizontalAndVerticalRamp" NameSpace="Custom">
+					<ToolTip>A pair of horizontal and/or vertical lines positioned in the image at any pixel/line in the image.</ToolTip>
+					<Description>A pair of horizontal and/or vertical lines positioned in the image at any pixel/line in the image.</Description>
+					<Value>6</Value>
+				</EnumEntry>
+				<EnumEntry Name="HorizontalAndVerticalRampMoving" NameSpace="Custom">
+					<ToolTip>A moving horizontal and vertical ramp image.</ToolTip>
+					<Description>A moving horizontal and vertical ramp image.</Description>
+					<Value>7</Value>
+				</EnumEntry>
+				<EnumEntry Name="VerticalBars" NameSpace="Custom">
+					<ToolTip>A set of 8 vertical gray bars with different gray levels.</ToolTip>
+					<Description>A set of 8 vertical gray bars with different gray levels.</Description>
+					<Value>8</Value>
+				</EnumEntry>
+				<EnumEntry Name="Crosshair" NameSpace="Custom">
+					<ToolTip>Displays a cross-hair in the absolute center of the image. A live image is superimposed under the cross-hair pattern.</ToolTip>
+					<Description>Displays a cross-hair in the absolute center of the image. A live image is superimposed under the cross-hair pattern. Cross-hair has a thickness of two pixels.</Description>
+					<Value>9</Value>
+				</EnumEntry>
+				<pValue>TestImageSelectorReg</pValue>
+			</Enumeration>
+
+			<IntReg Name="TestImageSelectorReg">
+				<Address>0x00000108</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Integer Name="TestPatternGreyValue" NameSpace="Custom">
+				<ToolTip>Grey saturation value for Grey (2) test pattern.</ToolTip>
+				<Description>Grey saturation value for Grey (2) test pattern.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>TestPatternGreyValueReg</pValue>
+				<Min>0</Min>
+				<Max>16383</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="TestPatternGreyValueReg">
+				<Address>0x0000010C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Group Comment="Readout_Format">
+				<Category Name="Readout_Format" NameSpace="Custom">
+					<ToolTip>Readout_Format</ToolTip>
+					<Description>Readout_Format</Description>
+					<Visibility>Guru</Visibility>
+					<!-- <pFeature>BinningHorizontal</pFeature> -->
+					<!-- <pFeature>BinningVertical</pFeature> -->
+					<!-- <pFeature>DecimationHorizontal</pFeature> -->
+					<!-- <pFeature>DecimationVertical</pFeature> -->
+					<pFeature>ReverseX</pFeature>
+					<pFeature>ReverseY</pFeature>
+				</Category>
+				
+			<IntSwissKnife Name="ModeExpr">
+				<pVariable Name="CONSTANTRATE">ModeReg</pVariable>
+				<Formula>(CONSTANTRATE = 1)</Formula>
+			</IntSwissKnife>
+
+			<IntSwissKnife Name="decoffExpr">
+				<pVariable Name="DEC_X_OFF">DEC_XReg</pVariable>
+				<pVariable Name="DEC_Y_OFF">DEC_YReg</pVariable>
+				<Formula>((DEC_X_OFF = 0)&amp;&amp;(DEC_Y_OFF = 0)) </Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="binoffExpr">
+				<pVariable Name="BIN_X_OFF">BIN_XReg</pVariable>
+				<pVariable Name="BIN_Y_OFF">BIN_YReg</pVariable>
+				<Formula>((BIN_X_OFF = 0)&amp;&amp;(BIN_Y_OFF = 0)) </Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="binenableExpr">
+				<pVariable Name="D">decoffExpr</pVariable>
+				<pVariable Name="C">ModeExpr</pVariable>
+				<Formula>((D = 1)&amp;&amp;(C = 0)) </Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="decenableExpr">
+				<pVariable Name="B">binoffExpr</pVariable>
+				<pVariable Name="C">ModeExpr</pVariable>
+				<Formula>((B = 1)&amp;&amp;(C = 0)) </Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="reverseyenableExpr">
+				<pVariable Name="CONSTANTRATE">ModeReg</pVariable>
+				<Formula>(CONSTANTRATE = 0)</Formula>
+			</IntSwissKnife>
+			
+			<Boolean Name="BinningHorizontal" NameSpace="Custom">
+				<ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+				<Description>Flip horizontally the image sent by the device. The Region of interest is applied after the flipping.</Description>
+				<Visibility>Guru</Visibility>
+				<!--<pIsAvailable>constantframeratetrueExpr</pIsAvailable>-->
+				<pIsAvailable>binenableExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>BIN_XReg</pValue>
+			</Boolean>
+			<IntReg Name="BIN_XReg">
+				<Address>0x00000110</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<Boolean Name="BinningVertical" NameSpace="Custom">
+				<ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+				<Description>Flip horizontally the image sent by the device. The Region of interest is applied after the flipping.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsAvailable>binenableExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>BIN_YReg</pValue>
+			</Boolean>
+			<IntReg Name="BIN_YReg">
+				<Address>0x0000002C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Boolean Name="DecimationHorizontal" NameSpace="Custom">
+				<ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+				<Description>Flip horizontally the image sent by the device. The Region of interest is applied after the flipping.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsAvailable>decenableExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>DEC_XReg</pValue>
+			</Boolean>
+			<IntReg Name="DEC_XReg">
+				<Address>0x00000024</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Boolean Name="DecimationVertical" NameSpace="Custom">
+				<ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+				<Description>Flip horizontally the image sent by the device. The Region of interest is applied after the flipping.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsAvailable>decenableExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>DEC_YReg</pValue>
+			</Boolean>
+			<IntReg Name="DEC_YReg">
+				<Address>0x00000028</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--ReverseX-->
+			<Boolean Name="ReverseX" NameSpace="Standard">
+				<ToolTip>Flip horizontally the image sent by the device.</ToolTip>
+				<Description>Flip horizontally the image sent by the device. The Region of interest is applied after the flipping.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>ReverseXReg</pValue>
+			</Boolean>
+			<IntReg Name="ReverseXReg" NameSpace="Standard">
+				<Address>0x00000030</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--ReverseY-->
+			<Boolean NameSpace="Standard" Name="ReverseY">
+				<ToolTip>Flip vertically the image sent by the device. The Region of interest is applied after the flipping.</ToolTip>
+				<Description>ReverseY</Description>
+				<DisplayName>ReverseY</DisplayName>
+				<Visibility>Guru</Visibility>
+				<pIsAvailable>reverseyenableExpr</pIsAvailable>
+				<pValue>ReverseYReg</pValue>
+				<OnValue>1</OnValue>
+				<OffValue>0</OffValue>
+			</Boolean>
+			<IntReg Name="ReverseYReg" NameSpace="Standard">
+				<Address>0x00000034</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>	
+	</Group>
+	
+			<Group Comment="SlaveAOI">
+				<Category Name="SlaveAOI" NameSpace="Custom">
+					<ToolTip>Category for Slave Area Of Interest (AOI) features.</ToolTip>
+					<Description>Category for Slave Area Of Interest (AOI) features.</Description>
+					<Visibility>Guru</Visibility>
+					<pFeature>SAOI_Width</pFeature>
+					<pFeature>SAOI_Height</pFeature>
+					<pFeature>SAOI_OffsetX</pFeature>
+					<pFeature>SAOI_OffsetY</pFeature>
+					<pFeature>SAOI_Mode</pFeature>
+				</Category>
+
+				<Integer Name="SAOI_Width" NameSpace="Custom">
+					<ToolTip>This feature represents the actual image width expelled by the camera of the Slave AOI (in pixels).</ToolTip>
+					<Description>This feature represents the actual image width expelled by the camera of the Slave AOI (in pixels).</Description>
+					<Visibility>Guru</Visibility>
+					<pIsLocked>TLParamsLocked</pIsLocked>
+					<Streamable>Yes</Streamable>
+					<pValue>SAOI_WidthReg</pValue>
+					<Min>4</Min>
+					<pMax>SAOI_WidthMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="SAOI_WidthReg">
+					<Address>0x00000134</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>WidthReg</pInvalidator>
+					<pInvalidator>OffsetXReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="SAOI_WidthMaxExpr">
+					<pVariable Name="VAR_WIDTH">WidthReg</pVariable>
+					<pVariable Name="VAR_SAOI_OFFSET_X">SAOI_OffsetXReg</pVariable>
+					<Formula>VAR_WIDTH-VAR_SAOI_OFFSET_X</Formula>
+				</IntSwissKnife>
+
+				<Integer Name="SAOI_Height" NameSpace="Custom">
+					<ToolTip>This feature represents the actual image height expelled by the camera of the Slave AOI (in pixels).</ToolTip>
+					<Description>This feature represents the actual image height expelled by the camera of the Slave AOI (in pixels).</Description>
+					<Visibility>Guru</Visibility>
+					<pIsLocked>TLParamsLocked</pIsLocked>
+					<Streamable>Yes</Streamable>
+					<pValue>SAOI_HeightReg</pValue>
+					<Min>4</Min>
+					<pMax>SAOI_HeightMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="SAOI_HeightReg">
+					<Address>0x0000013C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>HeightReg</pInvalidator>
+					<pInvalidator>OffsetYReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="SAOI_HeightMaxExpr">
+					<pVariable Name="VAR_HEIGHT">HeightReg</pVariable>
+					<pVariable Name="VAR_SAOI_OFFSET_Y">SAOI_OffsetYReg</pVariable>
+					<Formula>VAR_HEIGHT-VAR_SAOI_OFFSET_Y</Formula>
+				</IntSwissKnife>
+
+				<Integer Name="SAOI_OffsetX" NameSpace="Custom">
+					<ToolTip>Horizontal offset from the origin to the Slave AOI (in pixels).</ToolTip>
+					<Description>Horizontal offset from the origin to the Slave AOI (in pixels).</Description>
+					<Visibility>Guru</Visibility>
+					<pIsLocked>TLParamsLocked</pIsLocked>
+					<Streamable>Yes</Streamable>
+					<pValue>SAOI_OffsetXReg</pValue>
+					<Min>0</Min>
+					<pMax>SAOI_OffsetX_MaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="SAOI_OffsetXReg">
+					<Address>0x00000130</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>WidthReg</pInvalidator>
+					<pInvalidator>UserSetLoadReg</pInvalidator>
+					<pInvalidator>OffsetXReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="SAOI_OffsetX_MaxExpr">
+					<pVariable Name="VAR_WIDTH">WidthReg</pVariable>
+					<pVariable Name="VAR_SAOI_WIDTH">SAOI_WidthReg</pVariable>
+					<Formula>(VAR_WIDTH-VAR_SAOI_WIDTH)</Formula>
+				</IntSwissKnife>
+
+				<Integer Name="SAOI_OffsetY" NameSpace="Custom">
+					<ToolTip>Vertical offset from the origin to the Slave AOI (in pixels).</ToolTip>
+					<Description>Vertical offset from the origin to the Slave AOI (in pixels).</Description>
+					<Visibility>Guru</Visibility>
+					<pIsLocked>TLParamsLocked</pIsLocked>
+					<Streamable>Yes</Streamable>
+					<pValue>SAOI_OffsetYReg</pValue>
+					<Min>0</Min>
+					<pMax>SAOI_OffsetY_MaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="SAOI_OffsetYReg">
+					<Address>0x00000138</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>UserSetLoadReg</pInvalidator>
+					<pInvalidator>HeightReg</pInvalidator>
+					<pInvalidator>OffsetYReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="SAOI_OffsetY_MaxExpr">
+					<pVariable Name="VAR_HEIGHT">HeightReg</pVariable>
+					<pVariable Name="VAR_SAOI_HEIGHT">SAOI_HeightReg</pVariable>
+					<Formula>(VAR_HEIGHT-VAR_SAOI_HEIGHT)</Formula>
+				</IntSwissKnife>
+
+				<Enumeration Name="SAOI_Mode" NameSpace="Custom">
+					<ToolTip>This feature represents the Slave AOI mode. The Slave AOI might be used for ROI for AGC/AEC, AWB and LUT</ToolTip>
+					<Description>This feature represents the Slave AOI mode. The Slave AOI might be used for ROI for AGC/AEC, AWB and LUT</Description>
+					<Visibility>Guru</Visibility>
+					<EnumEntry Name="Disable" NameSpace="Custom">
+						<ToolTip>Slave AOI disabled</ToolTip>
+						<Description>Slave AOI disabled</Description>
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="Include" NameSpace="Custom">
+						<ToolTip>Slave AOI is included to the image, all the rest area is black</ToolTip>
+						<Description>Slave AOI is includedto the image, all the rest area is black</Description>
+						<Value>1</Value>
+					</EnumEntry>
+					<EnumEntry Name="Exclude" NameSpace="Custom">
+						<ToolTip>Slave AOI is excluded from the image, all the rest area is included</ToolTip>
+						<Description>Slave AOI is excluded from the image, all the rest area is included</Description>
+						<Value>2</Value>
+					</EnumEntry>
+					<!-- <EnumEntry Name="AEC_AGC_Include" NameSpace="Custom"> -->
+						<!-- <ToolTip>Slave AOI is included to ROI, used for Auto Gain Control (AGC) and/or Auto Exposure Control (AEC)</ToolTip> -->
+						<!-- <Description>Slave AOI included to ROI, used for Auto Gain Control (AGC) and/or Auto Exposure Control (AEC)</Description> -->
+						<!-- <Value>3</Value> -->
+					<!-- </EnumEntry> -->
+					<!-- <EnumEntry Name="AEC_AGC_Exclude" NameSpace="Custom"> -->
+						<!-- <ToolTip>Slave AOI is excluded from ROI, used for Auto Gain Control (AGC) and/or Auto Exposure Control (AEC)</ToolTip> -->
+						<!-- <Description>Slave AOI  excluded from ROI, used forAuto Gain Control (AGC) and/or Auto Exposure Control (AEC)</Description> -->
+						<!-- <Value>4</Value> -->
+					<!-- </EnumEntry> -->
+					<!-- <EnumEntry Name="LUT_Include" NameSpace="Custom"> -->
+						<!-- <ToolTip>Slave AOI is included to ROI, used for Look Up Table (LUT)</ToolTip> -->
+						<!-- <Description>Slave AOI is included to ROI, used for Look Up Table (LUT)</Description> -->
+						<!-- <Value>7</Value> -->
+					<!-- </EnumEntry> -->
+					<!-- <EnumEntry Name="LUT_Exclude" NameSpace="Custom"> -->
+						<!-- <ToolTip>Slave AOI is excluded from ROI, used for Look Up Table (LUT)</ToolTip> -->
+						<!-- <Description>Slave AOI is excluded from ROI, used for Look Up Table (LUT)</Description> -->
+						<!-- <Value>8</Value> -->
+					<!-- </EnumEntry> -->
+					<pValue>SAOI_ModeReg</pValue>
+				</Enumeration>
+				<IntReg Name="SAOI_ModeReg" NameSpace="Custom">
+					<pIsLocked>TLParamsLocked</pIsLocked>
+					<Address>0x0000012C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+			</Group>
+		</Group>
+
+		<Group Comment="AcquisitionControl">
+			<Category Name="AcquisitionControl" NameSpace="Standard">
+				<ToolTip>Category for the acquisition and trigger control features.</ToolTip>
+				<Description>Category for the acquisition and trigger control features.</Description>
+				<DisplayName>采集及触发控制</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<!-- <pFeature>AcquisitionMode</pFeature> -->
+				<!-- <pFeature>AcquisitionStart</pFeature> -->
+				<!-- <pFeature>AcquisitionStop</pFeature> -->
+				<!-- <pFeature>AcquisitionAbort</pFeature>  -->
+				<!-- <pFeature>AcquisitionFrameCount</pFeature>  -->
+				<!-- Exposure Control-->
+				<pFeature>ExposureMode</pFeature>
+				<pFeature>ExposureTime</pFeature>
+				<pFeature>ExposureTimeMinmum</pFeature>
+				<pFeature>ExposureTimeMaxmum</pFeature>
+				<!-- Exposure Control-->
+				<pFeature>AcquisitionFrameRateEnable</pFeature>
+				<pFeature>AcquisitionFrameTime</pFeature>
+				<pFeature>AcquisitionFrameRate</pFeature>
+				<pFeature>CurrentExposureTime</pFeature>
+				<pFeature>CurrentFrameTime</pFeature>
+				<!-- Trigger Control-->
+				<pFeature>TriggerMode</pFeature>
+				<pFeature>TriggerSoftware</pFeature>
+				<pFeature>TriggerSource</pFeature>
+				<pFeature>TriggerActivation</pFeature>
+				<pFeature>TriggerDebounceTime</pFeature>
+				<pFeature>TriggerFilterTime</pFeature>
+				<!-- <pFeature>TriggerOverlap</pFeature> -->
+				<pFeature>TriggerType</pFeature>
+				<pFeature>TriggerNumFrames</pFeature>
+				<pFeature>TriggerDelay</pFeature>
+
+			</Category>
+
+			<Enumeration Name="AcquisitionMode" NameSpace="Standard">
+				<ToolTip>Sets the acquisition mode of the device.</ToolTip>
+				<Description>Sets the acquisition mode of the device. It defines mainly the number of frames to capture during an acquisition and the way the acquisition stops.</Description>
+				<Visibility>Guru</Visibility>
+
+				<EnumEntry Name="SingleFrame" NameSpace="Standard">
+					<ToolTip>One frame is captured.</ToolTip>
+					<Description>One frame is captured.</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="MultiFrame" NameSpace="Standard">
+					<ToolTip>The number of frames specified by AcquisitionFrameCount is captured.</ToolTip>
+					<Description>The number of frames specified by AcquisitionFrameCount is captured.</Description>
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="Continuous" NameSpace="Standard">
+					<ToolTip>Frames are captured continuously until stopped with the AcquisitionStop command.</ToolTip>
+					<Description>Frames are captured continuously until stopped with the AcquisitionStop command.</Description>
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="ContinuousRecording" NameSpace="Custom">
+					<ToolTip>Frames are being recorded in cycle memory buffer continuously until stopped with the AcquisitionStop command.</ToolTip>
+					<Description>Frames are being recorded in cycle memory buffer continuously until stopped with the AcquisitionStop command.</Description>
+					<pIsAvailable>RecordingAvailable</pIsAvailable>
+					<Value>3</Value>
+				</EnumEntry>
+				<EnumEntry Name="ContinuousReadout" NameSpace="Custom">
+					<ToolTip>Readout the frames, previously recorded in ContinuousRecording mode.</ToolTip>
+					<Description>Readout the frames, previously recorded in ContinuousRecording mode.</Description>
+					<pIsAvailable>RecordingAvailable</pIsAvailable>
+					<Value>4</Value>
+				</EnumEntry>
+				<EnumEntry Name="SingleFrameRecording" NameSpace="Custom">
+					<ToolTip>Single Frame is being recorded in memory buffer.</ToolTip>
+					<Description>Single Frame is being recorded in memory buffer.</Description>
+					<pIsAvailable>RecordingAvailable</pIsAvailable>
+					<Value>5</Value>
+				</EnumEntry>
+				<EnumEntry Name="SingleFrameReadout" NameSpace="Custom">
+					<ToolTip>Readout the single frame, previously recorded in SingleFrameRecording mode.</ToolTip>
+					<Description>Readout the single frame, previously recorded in SingleFrameRecording mode.</Description>
+					<pIsAvailable>RecordingAvailable</pIsAvailable>
+					<Value>6</Value>
+				</EnumEntry>
+				<pValue>AcquisitionModeReg</pValue>
+			</Enumeration>
+
+			<IntSwissKnife Name="RecordingAvailable">
+				<Formula>0</Formula>
+			</IntSwissKnife>
+
+			<IntReg Name="AcquisitionModeReg">
+				<Address>0x10000044</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<Command Name="AcquisitionStart" NameSpace="Standard">
+				<ToolTip>This feature starts the Acquisition of the device.</ToolTip>
+				<Description>This feature starts the Acquisition of the device.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>AcquisitionStartReg</pValue>
+				<CommandValue>1</CommandValue>
+			</Command>
+			<IntReg Name="AcquisitionStartReg">
+				<Address>0x10000020</Address>
+				<Length>4</Length>
+				<AccessMode>WO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<Command Name="AcquisitionStop" NameSpace="Standard">
+				<ToolTip>This feature stops the Acquisition of the device at the end of the current Frame.</ToolTip>
+				<Description>This feature stops the Acquisition of the device at the end of the current Frame.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>AcquisitionStopReg</pValue>
+				<CommandValue>1</CommandValue>
+			</Command>
+			<IntReg Name="AcquisitionStopReg">
+				<Address>0x10000024</Address>
+				<Length>4</Length>
+				<AccessMode>WO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Command Name="AcquisitionAbort" NameSpace="Standard">
+				<ToolTip>Abort acquisition. Acquisition will stop immediately, but a partially transferred image will be completed.</ToolTip>
+				<Description>Abort acquisition. Acquisition will stop immediately, but a partially transferred image will be completed.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>AcquisitionAbortReg</pValue>
+				<CommandValue>1</CommandValue>
+			</Command>
+			<IntReg Name="AcquisitionAbortReg">
+				<Address>0x10000028</Address>
+				<Length>4</Length>
+				<AccessMode>WO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+
+
+			<Integer Name="AcquisitionFrameCount" NameSpace="Standard">
+				<ToolTip>This feature provides the number of frames to be acquired in MultiFrame Acquisition mode.</ToolTip>
+				<Description>This feature provides the number of frames to be acquired in MultiFrame Acquisition mode.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>AcquisitionFrameCountReg</pValue>
+				<Min>1</Min>
+				<Max>65535</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="AcquisitionFrameCountReg">
+				<Address>0x1000001C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="ExposureMode" NameSpace="Standard">
+				<ToolTip>Sets the operation mode of the Exposure.</ToolTip>
+				<Description>Sets the operation mode of the Exposure.</Description>
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<!-- <pIsLocked>AecEnableReg</pIsLocked> -->
+				<EnumEntry Name="Off" NameSpace="Standard">
+					<ToolTip>Disables the Exposure and let the shutter open.</ToolTip>
+					<Description>Disables the Exposure and let the shutter open.</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="TriggerWidth" NameSpace="Standard">
+					<ToolTip>Uses the width of the current Frame or Line trigger signal(s) pulse to control the exposure duration.</ToolTip>
+					<Description>Uses the width of the current Frame or Line trigger signal(s) pulse to control the exposure duration. Note that if the Frame or Line TriggerActivation is RisingEdge or LevelHigh, the exposure duration will be the time the trigger stays High. If TriggerActivation is FallingEdge or LevelLow, the exposure time will last as long as the trigger stays Low.</Description>
+					<pIsAvailable>IsTriggerWidthExposureModeAvailExpr</pIsAvailable>
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="Timed" NameSpace="Standard">
+					<ToolTip>Timed exposure.</ToolTip>
+					<Description>Timed exposure. The exposure duration time is set using the ExposureTime or ExposureAuto features and the exposure starts with the FrameStart or LineStart.</Description>
+					<Value>2</Value>
+				</EnumEntry>
+				<pValue>ExposureModeREg</pValue>
+			</Enumeration>
+			<IntReg Name="ExposureModeREg">
+				<Address>0x00000040</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>TriggerModeReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntSwissKnife Name="IsTriggerWidthExposureModeAvailExpr">
+				<pVariable Name="VAR_TRG_MODE">TriggerModeReg</pVariable>
+				<pVariable Name="VAR_TRG_NFRM">IsTriggerNumFrames1Expr</pVariable>
+				<Formula>1</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="IsExposureModeTimedExpr">
+				<pVariable Name="VAR_EXP_CTL">ExposureModeREg</pVariable>
+				<Formula>(VAR_EXP_CTL = 2)</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="IsExposureModeNotTriggerWidthExpr">
+				<pVariable Name="VAR_EXP_CTL">ExposureModeREg</pVariable>
+				<Formula>(VAR_EXP_CTL &lt;&gt; 1)</Formula>
+			</IntSwissKnife>
+
+			<Float Name="ExposureTime" NameSpace="Standard">
+				<ToolTip>Sets the Exposure time in microseconds when ExposureMode is Timed and ExposureAuto is Off</ToolTip>
+				<Description>Sets the Exposure time in microseconds when ExposureMode is Timed and ExposureAuto is Off</Description>
+				<DisplayName>曝光时间</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pValue>ExposureTimeReg</pValue>
+				<pMin>ExposureTimeMinmumReg</pMin>
+				<pMax>ExposureTimeMaxmumReg</pMax>
+				<Unit>us</Unit>
+				<Representation>Linear</Representation>
+			</Float>
+
+			<FloatReg Name="ExposureTimeReg">
+				<Address>0x00000044</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Endianess>LittleEndian</Endianess>
+			</FloatReg>
+			
+
+			<Float Name="ExposureTimeMinmum" NameSpace="Standard">
+				<ToolTip>ExposureTimeMinmum</ToolTip>
+				<Description>ExposureTimeMinmum</Description>
+				<DisplayName>曝光时间下限</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<pValue>ExposureTimeMinmumReg</pValue>
+				<Representation>PureNumber</Representation>
+			</Float>
+			<FloatReg Name="ExposureTimeMinmumReg" NameSpace="Standard">
+				<Address>0x0000608C</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<pInvalidator>FixedFramePeriodValueReg</pInvalidator>
+				<pInvalidator>WidthReg</pInvalidator>
+				<pInvalidator>HeightReg</pInvalidator>
+				<Endianess>LittleEndian</Endianess>
+			</FloatReg>
+
+			<Float NameSpace="Standard" Name="ExposureTimeMaxmum">
+				<ToolTip>ExposureTimeMaxmum</ToolTip>
+				<Description>ExposureTimeMaxmum</Description>
+				<DisplayName>曝光时间上限</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RO</ImposedAccessMode>
+				<pValue>ExposureTimeMaxmumReg</pValue>
+				<Representation>PureNumber</Representation>
+			</Float>
+			<FloatReg Name="ExposureTimeMaxmumReg" NameSpace="Standard">
+				<Address>0x00006090</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<pInvalidator>FixedFramePeriodValueReg</pInvalidator>
+				<pInvalidator>WidthReg</pInvalidator>
+				<pInvalidator>HeightReg</pInvalidator>
+				<pInvalidator>TriggerModeReg</pInvalidator>
+				<pInvalidator>TriggerTypeReg</pInvalidator>
+				<Endianess>LittleEndian</Endianess>
+			</FloatReg>
+
+
+			<Boolean Name="AcquisitionFrameRateEnable" NameSpace="Standard">
+				<ToolTip>Controls if the AcquisitionFrameRate and AcquisitionFramePeriod features are writable and used to control the acquisition rate.</ToolTip>
+				<Description>Controls if the AcquisitionFrameRate and AcquisitionFramePeriod features are writable and used to control the acquisition rate. If this mode is ON, user can extend the actual frame time beyond the free-running frame time.</Description>
+				<DisplayName>帧率控制开关</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsAvailable>IsTriggerModeOffExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>FixedFramePeriodEnableReg</pValue>
+			</Boolean>
+
+			<IntReg Name="FixedFramePeriodEnableReg">
+				<Address>0x00000048</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<IntSwissKnife Name="IsFreerunModeExpr">
+				<pVariable Name="FIXED_FRAME_TIME_VAL">FixedFramePeriodEnableReg</pVariable>
+				<Formula>(FIXED_FRAME_TIME_VAL=0)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AcquisitionFrameTime">
+				<ToolTip>This feature sets the actual frame time in us.</ToolTip>
+				<Description>This feature sets the actual frame time in us.</Description>
+				<DisplayName>帧周期</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsAvailable>IsTriggerModeOffExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>FixedFramePeriodValueReg</pValue>
+				<pMin>MinFrameTimeReg</pMin>
+				<Max>1000000</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+
+			<IntReg Name="FixedFramePeriodValueReg">
+				<Address>0x0000004C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>TriggerModeReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Float Name="AcquisitionFrameRate" NameSpace="Standard">
+				<ToolTip>Controls the acquisition rate (in Hertz) at which the frames are captured.</ToolTip>
+				<Description>Controls the acquisition rate (in Hertz) at which the frames are captured.</Description>
+				<DisplayName>帧率</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsAvailable>IsTriggerModeOffExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>AcquisitionFrameRateFloatConv</pValue>
+				<pMin>FrameRateMinExpr</pMin>
+				<pMax>FrameRateMaxExpr</pMax>
+				<Unit>Hz</Unit>
+			</Float>
+			<Converter Name="AcquisitionFrameRateFloatConv">
+				<FormulaTo>1000000.0/(FROM-0.000000000001)</FormulaTo>
+				<!-- Returns Integer Register value from Float Feature value -->
+				<FormulaFrom>1000000.0/(TO+0.000000000001)</FormulaFrom>
+				<!-- Returns Float Feature value from Integer Register -->
+				<pValue>FixedFramePeriodValueReg</pValue>
+				<Slope>Decreasing</Slope>
+			</Converter>
+
+			<SwissKnife Name="FrameRateMinExpr">
+				<Formula>1000000.0/ 1000000.0</Formula>
+			</SwissKnife>
+
+			<SwissKnife Name="FrameRateMaxExpr">
+				<pVariable Name="FRAME_MIN">MinFrameTimeReg</pVariable>
+				<Formula>1000000.0/(FRAME_MIN+1)</Formula>
+			</SwissKnife>
+
+			<Integer Name="MinFrameTime" NameSpace="Standard">
+				<ToolTip>This feature gets the frametime min time in us.</ToolTip>
+				<Description>This feature gets the frametime min time in us.</Description>
+				<Visibility>Invisible</Visibility>
+				<pValue>MinFrameTimeReg</pValue>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+
+			<IntReg Name="MinFrameTimeReg" NameSpace="Standard">
+				<Address>0x00006084</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--CurrentExposureTime-->
+			<Integer NameSpace="Standard" Name="CurrentExposureTime">
+				<ToolTip>CurrentExposureTime</ToolTip>
+				<Description>CurrentExposureTime</Description>
+				<DisplayName>CurrentExposureTime</DisplayName>
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>CurrentExposureTimeReg</pValue>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="CurrentExposureTimeReg" NameSpace="Standard">
+				<Address>0x00006088</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<PollingTime>1000</PollingTime>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<pInvalidator>FixedFramePeriodValueReg</pInvalidator>
+				<pInvalidator>WidthReg</pInvalidator>
+				<pInvalidator>HeightReg</pInvalidator>
+				<pInvalidator>ExposureTimeReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<IntSwissKnife Name="IntCurrentExposureTimeExpr">
+				<pVariable Name="EXPOSURE_MINCURR_VAL">CurrentExposureTimeReg</pVariable>
+				<Formula>(EXPOSURE_MINCURR_VAL &amp; 0x00FFFFFF)</Formula>
+			</IntSwissKnife>
+
+			<!--CurrentFrameTime-->
+			<Integer NameSpace="Standard" Name="CurrentFrameTime">
+				<ToolTip>CurrentFrameTime</ToolTip>
+				<Description>CurrentFrameTime</Description>
+				<DisplayName>CurrentFrameTime</DisplayName>
+				<Visibility>Guru</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>CurrentFrameTimeReg</pValue>
+				<Representation>PureNumber</Representation>
+			</Integer>
+			<IntReg Name="CurrentFrameTimeReg" NameSpace="Standard">
+				<Address>0x00006080</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<PollingTime>1000</PollingTime>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<pInvalidator>FixedFramePeriodValueReg</pInvalidator>
+				<pInvalidator>WidthReg</pInvalidator>
+				<pInvalidator>HeightReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<Enumeration Name="TriggerMode" NameSpace="Standard">
+				<ToolTip>This features enables the Trigger mode of operation. Not available if AcquisitionFrameRateEnable parameter is enabled.</ToolTip>
+				<Description>This features enables the Trigger mode of operation. Not available if AcquisitionFrameRateEnable parameter is enabled.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<EnumEntry Name="Off" NameSpace="Standard">
+					<ToolTip>Disables the selected trigger.</ToolTip>
+					<Description>Disables the selected trigger.</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="On" NameSpace="Standard">
+					<ToolTip>Enable the selected trigger.</ToolTip>
+					<Description>Enable the selected trigger.</Description>
+					<pIsAvailable>IsFreerunModeExpr</pIsAvailable>
+					<Value>1</Value>
+				</EnumEntry>
+				<pValue>TriggerModeReg</pValue>
+			</Enumeration>
+			<IntReg Name="TriggerModeReg">
+				<Address>0x00000500</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntSwissKnife Name="IsTriggerModeOffExpr">
+				<pVariable Name="VAR_TRIGGER_MODE">TriggerModeReg</pVariable>
+				<Formula>(VAR_TRIGGER_MODE = 0)</Formula>
+			</IntSwissKnife>
+
+			<Command Name="TriggerSoftware" NameSpace="Standard">
+				<ToolTip>Generates an internal trigger.</ToolTip>
+				<Description>Generates an internal trigger. TriggerSource must be set to Software.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>TriggerSoftwareReg</pValue>
+				<CommandValue>1</CommandValue>
+			</Command>
+			<IntReg Name="TriggerSoftwareReg">
+				<Address>0x6030</Address>
+				<Length>4</Length>
+				<AccessMode>WO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="TriggerSource" NameSpace="Standard">
+				<ToolTip>Specifies the internal signal or physical input Line to use as the trigger source.</ToolTip>
+				<Description>Specifies the internal signal or physical input Line to use as the trigger source. The selected trigger must have its TriggerMode set to On.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="CC1" NameSpace="Standard">
+					<ToolTip>Specifies that the CC1 will be used as external source for the trigger signal.</ToolTip>
+					<Description>Specifies that the CC1 will be used as external source for the trigger signal.</Description>
+					<Value>3</Value>
+				</EnumEntry>
+				<EnumEntry Name="CC2" NameSpace="Standard">
+					<ToolTip>Specifies that CC2 will be used as external source for the trigger signal.</ToolTip>
+					<Description>Specifies that the CC2 will be used as external source for the trigger signal.</Description>
+					<Value>6</Value>
+				</EnumEntry>
+				<EnumEntry Name="Line1" NameSpace="Standard">
+					<ToolTip>Specifies that the Hardware Input Line GP IN 1 ( TRIGGER 1 ) will be used as external source for the trigger signal.</ToolTip>
+					<Description>Specifies that the Hardware Input Line GP IN 1 ( TRIGGER 1 ) will be used as external source for the trigger signal.</Description>
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="Line2" NameSpace="Standard">
+					<ToolTip>Specifies that the Hardware Input Line GP IN 2 ( TRIGGER 2 ) will be used as external source for the trigger signal.</ToolTip>
+					<Description>Specifies that the Hardware Input Line GP IN 2 ( TRIGGER 2 ) will be used as external source for the trigger signal.</Description>
+					<Value>5</Value>
+				</EnumEntry>
+				<EnumEntry Name="PulseGenerator" NameSpace="Custom">
+					<ToolTip>Specifies that the trigger source will be generated by camera's internal Pulse Generator.</ToolTip>
+					<Description>Specifies that the trigger source will be generated by camera's internal Pulse Generator.</Description>
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="Software" NameSpace="Standard">
+					<ToolTip>Specifies that the trigger source will be generated by software using the TriggerSoftware command.</ToolTip>
+					<Description>Specifies that the trigger source will be generated by software using the TriggerSoftware command.</Description>
+					<Value>4</Value>
+				</EnumEntry>
+				<pValue>TriggerSourceReg</pValue>
+			</Enumeration>
+			<IntReg Name="TriggerSourceReg">
+				<Address>0x00000504</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="TriggerActivation" NameSpace="Standard">
+				<ToolTip>Specifies the activation mode of the trigger.</ToolTip>
+				<Description>Specifies the activation mode of the trigger.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="RisingEdge" NameSpace="Standard">
+					<ToolTip>Specifies that the trigger is considered valid on the rising edge of the source signal.</ToolTip>
+					<Description>Specifies that the trigger is considered valid on the rising edge of the source signal.</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="FallingEdge" NameSpace="Standard">
+					<ToolTip>Specifies that the trigger is considered valid on the falling edge of the source signal.</ToolTip>
+					<Description>Specifies that the trigger is considered valid on the falling edge of the source signal.</Description>
+					<Value>1</Value>
+				</EnumEntry>
+				<pValue>TriggerActivationReg</pValue>
+			</Enumeration>
+			<IntReg Name="TriggerActivationReg">
+				<Address>0x00000508</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Integer Name="TriggerDebounceTime" NameSpace="Custom">
+				<ToolTip>This feature specifies the debounce time period of the trigger signal in microseconds</ToolTip>
+				<Description>This feature specifies the debounce time period of the trigger signal in microseconds</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>TriggerDebounceReg</pValue>
+				<Min>0</Min>
+				<Max>1000000</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="TriggerDebounceReg">
+				<Address>0x0000050C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Integer Name="TriggerFilterTime" NameSpace="Custom">
+				<ToolTip>This feature specifies the Filter time in microseconds. Any pulse shorter than the selected time is ignored</ToolTip>
+				<Description>This feature specifies the Filter time in microseconds. Any pulse shorter than the selected time is ignored</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>TriggerFilterReg</pValue>
+				<Min>0</Min>
+				<Max>1000000</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="TriggerFilterReg">
+				<Address>0x00000510</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="TriggerOverlap" NameSpace="Standard">
+				<ToolTip>Specifies the trigger overlap mode, if the camera receives a trigger pulse while the camera is still processing the previous trigger.</ToolTip>
+				<Description>Specifies the trigger overlap mode, if the camera receives a trigger pulse while the camera is still processing the previous trigger.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="Off" NameSpace="Standard">
+					<ToolTip>No trigger overlap is permitted.</ToolTip>
+					<Description>No trigger overlap is permitted. Camera will ignore the next trigger</Description>
+					<Value>0</Value>
+				</EnumEntry>
+				<pValue>TriggerOverlapReg</pValue>
+			</Enumeration>
+			<IntReg Name="TriggerOverlapReg">
+				<Address>0x20000514</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="TriggerType" NameSpace="Custom">
+				<ToolTip>This feature selects the trigger's mode of operation.</ToolTip>
+				<Description>This feature selects the trigger's mode of operation.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="Standard">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="Fast">
+					<Value>1</Value>
+				</EnumEntry>
+				<pValue>TriggerTypeReg</pValue>
+			</Enumeration>
+			<IntReg Name="TriggerTypeReg">
+				<Address>0x00000518</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Integer Name="TriggerNumFrames" NameSpace="Custom">
+				<ToolTip>This feature selects the number of frames delivered after every trigger signal.</ToolTip>
+				<Description>This feature selects the number of frames delivered after every trigger signal.</Description>
+				<Visibility>Guru</Visibility>
+				<pIsAvailable>IsExposureModeNotTriggerWidthExpr</pIsAvailable>
+				<pIsLocked>TLParamsLocked</pIsLocked>
+				<pValue>TriggerNumFramesReg</pValue>
+				<Min>1</Min>
+				<Max>65535</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="TriggerNumFramesReg">
+				<Address>0x0000051C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntSwissKnife Name="IsTriggerNumFrames1Expr">
+				<pVariable Name="VAR_TRGN">TriggerNumFramesReg</pVariable>
+				<Formula> (VAR_TRGN = 1) </Formula>
+			</IntSwissKnife>
+
+			<Integer Name="TriggerDelay">
+				<ToolTip>This feature specifies the delay time in units of micro-seconds between the trigger pulse and start of exposure</ToolTip>
+				<Description>This feature specifies the delay time in units of micro-seconds between the trigger pulse and start of exposure.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>TriggerDelayReg</pValue>
+				<Min>0</Min>
+				<Max>1000000</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="TriggerDelayReg">
+				<Address>0x00000520</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+		</Group>
+		<Group Comment="SubCategories">
+			<Group Comment="Analog_Control">
+				<Category Name="Analog_Control" NameSpace="Standard">
+					<DisplayName>模拟控制</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>Gain_Mode</pFeature>
+					<pFeature>DigitalGain</pFeature>
+					<pFeature>DigitalGainRaw</pFeature>
+					<pFeature>DigitalOffset</pFeature>
+					<!-- <pFeature>DigitalOffsetRaw</pFeature>  -->
+				</Category>
+			</Group>
+			<!--Gain_Mode-->
+			<Enumeration Name="Gain_Mode" NameSpace="Standard">
+				<ToolTip>Gain_Mode.</ToolTip>
+				<Description>Gain_Mode</Description>
+				<DisplayName>模拟增益</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<EnumEntry Name="高增益">
+					<DisplayName>高增益</DisplayName>
+					<Value>0x00</Value>
+				</EnumEntry>
+				<EnumEntry Name="中增益">
+					<DisplayName>中增益</DisplayName>
+					<Value>0x01</Value>
+				</EnumEntry>
+				<EnumEntry Name="低增益">
+					<DisplayName>低增益</DisplayName>
+					<Value>0x02</Value>
+				</EnumEntry>
+				<pValue>Gain_ModeReg</pValue>
+			</Enumeration>
+			<IntReg Name="Gain_ModeReg" NameSpace="Standard">
+				<Address>0x00000000</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<Float Name="DigitalGain">
+				<ToolTip>This features controls the Digital Gain for all taps.</ToolTip>
+				<Description>This features controls the Digital Gain for all taps.</Description>
+				<DisplayName>数字增益</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pIsLocked>AgcEnableReg</pIsLocked>
+				<Streamable>Yes</Streamable>
+				<pValue>DigitalGainConv</pValue>
+				<Min>1.0</Min>
+				<Max>16.00</Max>
+				<Inc>0.001</Inc>
+				<Unit>x</Unit>
+				<Representation>Linear</Representation>
+			</Float>
+
+			<Integer Name="DigitalGainRaw">
+				<ToolTip>This features controls the raw value of Digital Gain from 1024 (1x) to 16383 (15.9x)</ToolTip>
+				<Description>This features controls the raw value of Digital Gain from 1024 (1x) to 16383 (15.9x).</Description>
+				<Visibility>Guru</Visibility>
+				<pIsLocked>AgcEnableReg</pIsLocked>
+				<Streamable>Yes</Streamable>
+				<pValue>DigitalGainReg</pValue>
+				<Min>1024</Min>
+				<Max>16383</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+
+			<IntReg Name="DigitalGainReg">
+				<Address>0x00000160</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Converter Name="DigitalGainConv">
+				<FormulaTo>1024+(15359*(FROM-1.)/15.0)</FormulaTo>
+				<!--from feature to reg-->
+				<FormulaFrom>1.0+(15*((TO-1024.)/15359.))</FormulaFrom>
+				<!--from reg to feature-->
+				<pValue>DigitalGainReg</pValue>
+				<Slope>Varying</Slope>
+			</Converter>
+
+			<Integer Name="DigitalOffset">
+				<ToolTip>This feature controls the Digital Offset Offset for all taps.</ToolTip>
+				<Description>This feature controls the Digital Offset for all taps.</Description>
+				<DisplayName>数字偏置</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>DigitalOffsetReg</pValue>
+				<Min>0</Min>
+				<Max>16383</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="DigitalOffsetReg">
+				<Address>0x0000015C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+		</Group>
+		<Group Comment="SubCategories">
+			<Group Comment="Digital_IO_Control">
+				<Category Name="Digital_IO_Control" NameSpace="Standard">
+					<DisplayName>Digital_IO_Control</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>Strobe</pFeature>
+					<pFeature>PulseGenerator</pFeature>
+				</Category>
+			</Group>
+			<Group Comment="Strobe">
+				<Category Name="Strobe">
+					<ToolTip>This category includes the Output and Strobe cnotrol features.</ToolTip>
+					<Description>This category includes the Output and Strobe cnotrol features.</Description>
+					<pFeature>OUT1</pFeature>
+					<!-- <pFeature>Strobe1Mode</pFeature> -->
+					<!-- <pFeature>Strobe1Width</pFeature> -->
+					<!-- <pFeature>Strobe1Delay</pFeature> -->
+					<pFeature>OUT2</pFeature>
+					<!-- <pFeature>Strobe2Mode</pFeature> -->
+					<!-- <pFeature>Strobe2Width</pFeature> -->
+					<!-- <pFeature>Strobe2Delay</pFeature> -->
+				</Category>
+
+				<Group Comment="OUT1">
+					<Category Name="OUT1">
+						<ToolTip>This category includes features to control the Digital Output #1 (OUT1).</ToolTip>
+						<Description>This category includes features to control the Digital Output #1 (OUT1).</Description>
+						<pFeature>OUT1Polarity</pFeature>
+						<pFeature>OUT1Selector</pFeature>
+					</Category>
+
+					<Enumeration Name="OUT1Polarity">
+						<ToolTip>This feature sets the active logic level of the OUT1 output.</ToolTip>
+						<Description>This feature sets the active logic level of the OUT1 output.</Description>
+						<Visibility>Guru</Visibility>
+						<EnumEntry Name="ActiveLow">
+							<Value>0</Value>
+						</EnumEntry>
+						<EnumEntry Name="ActiveHigh">
+							<Value>1</Value>
+						</EnumEntry>
+						<pValue>OUT1PolarityReg</pValue>
+					</Enumeration>
+					<IntReg Name="OUT1PolarityReg">
+						<Address>0x00000558</Address>
+						<Length>4</Length>
+						<AccessMode>RW</AccessMode>
+						<pPort>Device</pPort>
+						<Cachable>WriteThrough</Cachable>
+						<Sign>Unsigned</Sign>
+						<Endianess>LittleEndian</Endianess>
+					</IntReg>
+
+					<Enumeration Name="OUT1Selector">
+						<ToolTip>This feature maps various internal signals to the OUT1 output.</ToolTip>
+						<Description>This feature maps various internal signals to the OUT1 output.</Description>
+						<Visibility>Guru</Visibility>
+
+						<EnumEntry Name="None">
+							<Value>0</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureStart">
+							<Value>1</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureEnd">
+							<Value>2</Value>
+						</EnumEntry>
+						<EnumEntry Name="MidExposure">
+							<Value>3</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureActive">
+							<Value>4</Value>
+						</EnumEntry>
+						<EnumEntry Name="HSync">
+							<Value>5</Value>
+						</EnumEntry>
+						<EnumEntry Name="VSync">
+							<Value>6</Value>
+						</EnumEntry>
+						<EnumEntry Name="OddEvenFrame">
+							<Value>7</Value>
+						</EnumEntry>
+						<EnumEntry Name="TriggerActual">
+							<Value>8</Value>
+						</EnumEntry>
+						<EnumEntry Name="TriggerDelayed">
+							<Value>9</Value>
+						</EnumEntry>
+						<EnumEntry Name="CameraReady">
+							<Value>10</Value>
+						</EnumEntry>
+						<EnumEntry Name="PulseGenerator">
+							<Value>11</Value>
+						</EnumEntry>
+						<EnumEntry Name="Strobe1">
+							<Value>12</Value>
+						</EnumEntry>
+						<EnumEntry Name="Strobe2">
+							<Value>13</Value>
+						</EnumEntry>
+						<EnumEntry Name="ToggleOut1">
+							<Value>14</Value>
+						</EnumEntry>
+						<pValue>OUT1SelectorReg</pValue>
+					</Enumeration>
+					<IntReg Name="OUT1SelectorReg">
+						<Address>0x0000055C</Address>
+						<Length>4</Length>
+						<AccessMode>RW</AccessMode>
+						<pPort>Device</pPort>
+						<Cachable>WriteThrough</Cachable>
+
+						<Sign>Unsigned</Sign>
+						<Endianess>LittleEndian</Endianess>
+					</IntReg>
+
+				</Group>
+
+				<Group Comment="OUT2">
+					<Category Name="OUT2">
+						<ToolTip>This category includes features to control the Digital Output #2 (OUT2).</ToolTip>
+						<Description>This category includes features to control the Digital Output #2 (OUT2).</Description>
+						<pFeature>OUT2Polarity</pFeature>
+						<pFeature>OUT2Selector</pFeature>
+					</Category>
+					<Enumeration Name="OUT2Polarity">
+						<ToolTip>This feature sets the active logic level of the OUT2 output.</ToolTip>
+						<Description>This feature sets the active logic level of the OUT2 output.</Description>
+						<Visibility>Guru</Visibility>
+						<EnumEntry Name="ActiveLow">
+							<Value>0</Value>
+						</EnumEntry>
+						<EnumEntry Name="ActiveHigh">
+							<Value>1</Value>
+						</EnumEntry>
+						<pValue>OUT2PolarityReg</pValue>
+					</Enumeration>
+					<IntReg Name="OUT2PolarityReg">
+						<Address>0x00000560</Address>
+						<Length>4</Length>
+						<AccessMode>RW</AccessMode>
+						<pPort>Device</pPort>
+						<Cachable>WriteThrough</Cachable>
+						<Sign>Unsigned</Sign>
+						<Endianess>LittleEndian</Endianess>
+					</IntReg>
+
+					<Enumeration Name="OUT2Selector">
+						<ToolTip>This feature maps various internal signals to the OUT2 output.</ToolTip>
+						<Description>This feature maps various internal signals to the OUT2 output.</Description>
+						<Visibility>Guru</Visibility>
+						<EnumEntry Name="None">
+							<Value>0</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureStart">
+							<Value>1</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureEnd">
+							<Value>2</Value>
+						</EnumEntry>
+						<EnumEntry Name="MidExposure">
+							<Value>3</Value>
+						</EnumEntry>
+						<EnumEntry Name="ExposureActive">
+							<Value>4</Value>
+						</EnumEntry>
+						<EnumEntry Name="HSync">
+							<Value>5</Value>
+						</EnumEntry>
+						<EnumEntry Name="VSync">
+							<Value>6</Value>
+						</EnumEntry>
+						<EnumEntry Name="OddEvenFrame">
+							<Value>7</Value>
+						</EnumEntry>
+						<EnumEntry Name="TriggerActual">
+							<Value>8</Value>
+						</EnumEntry>
+						<EnumEntry Name="TriggerDelayed">
+							<Value>9</Value>
+						</EnumEntry>
+						<EnumEntry Name="CameraReady">
+							<Value>10</Value>
+						</EnumEntry>
+						<EnumEntry Name="PulseGenerator">
+							<Value>11</Value>
+						</EnumEntry>
+						<EnumEntry Name="Strobe1">
+							<Value>12</Value>
+						</EnumEntry>
+						<EnumEntry Name="Strobe2">
+							<Value>13</Value>
+						</EnumEntry>
+						<EnumEntry Name="ToggleOut2">
+							<Value>14</Value>
+						</EnumEntry>
+						<pValue>OUT2SelectorReg</pValue>
+					</Enumeration>
+					<IntReg Name="OUT2SelectorReg">
+						<Address>0x00000564</Address>
+						<Length>4</Length>
+						<AccessMode>RW</AccessMode>
+						<pPort>Device</pPort>
+						<Cachable>WriteThrough</Cachable>
+
+						<Sign>Unsigned</Sign>
+						<Endianess>LittleEndian</Endianess>
+					</IntReg>
+
+				</Group>
+
+				<Enumeration Name="Strobe1Mode">
+					<ToolTip>This feature sets the Strobe #1 mode of operation.</ToolTip>
+					<Description>This feature sets the Strobe #1 mode of operation.</Description>
+					<Visibility>Guru</Visibility>
+
+					<EnumEntry Name="Off">
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="EachFrame">
+						<Value>1</Value>
+					</EnumEntry>
+					<EnumEntry Name="OddFrame">
+						<Value>2</Value>
+					</EnumEntry>
+					<EnumEntry Name="EvenFrame">
+						<Value>3</Value>
+					</EnumEntry>
+					<pValue>Strobe1ModeReg</pValue>
+				</Enumeration>
+				<IntReg Name="Strobe1ModeReg">
+					<Address>0x0000052C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+
+
+				<Integer Name="Strobe1Width">
+					<ToolTip>This feature sets the pulse duration for the Strobe1 in units of uSeconds.</ToolTip>
+					<Description>This feature sets the pulse duration for Strobe1 in units of uSeconds.</Description>
+					<Visibility>Guru</Visibility>
+					<pValue>Strobe1WidthReg</pValue>
+					<Min>0</Min>
+					<pMax>Strobe1WidthMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="Strobe1WidthReg">
+					<Address>0x00000534</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>Strobe1DelayReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="Strobe1WidthMaxExpr">
+					<pVariable Name="VAR_CURR_FRAME_TIME">CurrentFrameTimeReg</pVariable>
+					<pVariable Name="VAR_STROBE_DELAY_1">Strobe1DelayReg</pVariable>
+					<Formula> (VAR_CURR_FRAME_TIME &gt;  1000000) ? ( 1000000 - VAR_STROBE_DELAY_1) : (VAR_CURR_FRAME_TIME - VAR_STROBE_DELAY_1) </Formula>
+				</IntSwissKnife>
+
+				<Integer Name="Strobe1Delay">
+					<ToolTip>This feature sets the delay from the reference for Strobe1 in units of uSeconds.</ToolTip>
+					<Description>This feature sets the delay from the reference for Strobe1 in units of uSeconds.</Description>
+					<Visibility>Guru</Visibility>
+
+					<pValue>Strobe1DelayReg</pValue>
+					<Min>0</Min>
+					<pMax>Strobe1DelayMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="Strobe1DelayReg">
+					<Address>0x00000530</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>Strobe1WidthReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="Strobe1DelayMaxExpr">
+					<pVariable Name="VAR_CURR_FRAME_TIME">CurrentFrameTimeReg</pVariable>
+					<pVariable Name="VAR_STROBE_WIDTH_1">Strobe1WidthReg</pVariable>
+					<Formula> (VAR_CURR_FRAME_TIME &gt;  1000000) ? ( 1000000 - VAR_STROBE_WIDTH_1) : (VAR_CURR_FRAME_TIME - VAR_STROBE_WIDTH_1) </Formula>
+				</IntSwissKnife>
+
+				<Enumeration Name="Strobe2Mode">
+					<ToolTip>This feature sets the Strobe #2 mode of operation.</ToolTip>
+					<Description>This feature sets the Strobe #2 mode of operation.</Description>
+					<Visibility>Guru</Visibility>
+					<EnumEntry Name="Off">
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="EachFrame">
+						<Value>1</Value>
+					</EnumEntry>
+					<EnumEntry Name="OddFrame">
+						<Value>2</Value>
+					</EnumEntry>
+					<EnumEntry Name="EvenFrame">
+						<Value>3</Value>
+					</EnumEntry>
+					<pValue>Strobe2ModeReg</pValue>
+				</Enumeration>
+				<IntReg Name="Strobe2ModeReg">
+					<Address>0x00000538</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+				<Integer Name="Strobe2Width">
+					<ToolTip>This feature sets the pulse duration for the Strobe2 in units of uSeconds.</ToolTip>
+					<Description>This feature sets the pulse duration for the Strobe2 in units of uSeconds.</Description>
+					<Visibility>Guru</Visibility>
+					<pValue>Strobe2WidthReg</pValue>
+					<Min>0</Min>
+					<pMax>Strobe2WidthMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="Strobe2WidthReg">
+					<Address>0x0000053C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>Strobe2DelayReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="Strobe2WidthMaxExpr">
+					<pVariable Name="VAR_CURR_FRAME_TIME">CurrentFrameTimeReg</pVariable>
+					<pVariable Name="VAR_STROBE_DELAY_2">Strobe2DelayReg</pVariable>
+					<Formula> (VAR_CURR_FRAME_TIME &gt;  1000000) ? ( 1000000 - VAR_STROBE_DELAY_2) : (VAR_CURR_FRAME_TIME - VAR_STROBE_DELAY_2) </Formula>
+				</IntSwissKnife>
+
+				<Integer Name="Strobe2Delay">
+					<ToolTip>This feature sets the delay from the reference for Strobe2 in units of uSeconds.</ToolTip>
+					<Description>This feature sets the delay from the reference for Strobe2 in units of uSeconds.</Description>
+					<Visibility>Guru</Visibility>
+					<pValue>Strobe2DelayReg</pValue>
+					<Min>0</Min>
+					<pMax>Strobe2DelayMaxExpr</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="Strobe2DelayReg">
+					<Address>0x00000540</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>Strobe2WidthReg</pInvalidator>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<IntSwissKnife Name="Strobe2DelayMaxExpr">
+					<pVariable Name="VAR_CURR_FRAME_TIME">CurrentFrameTimeReg</pVariable>
+					<pVariable Name="VAR_STROBE_WIDTH_2">Strobe2WidthReg</pVariable>
+					<Formula> (VAR_CURR_FRAME_TIME &gt;  1000000) ? ( 1000000 - VAR_STROBE_WIDTH_2) : (VAR_CURR_FRAME_TIME - VAR_STROBE_WIDTH_2) </Formula>
+				</IntSwissKnife>
+			</Group>
+		</Group>
+		<Group Comment="PulseGenerator">
+			<Category Name="PulseGenerator">
+				<pFeature>PulseGenGranularity</pFeature>
+				<pFeature>PulseGenWidth</pFeature>
+				<pFeature>PulseGenPeriod</pFeature>
+				<pFeature>PulseGenNumPulses</pFeature>
+				<pFeature>PulseGenEnable</pFeature>
+			</Category>
+			<Enumeration Name="PulseGenGranularity">
+				<ToolTip>This feature sets the multiplication factor of the Pulse Generator where x1 = 1uS, x10=10uS, etc.</ToolTip>
+				<Description>This feature sets the multiplication factor of the Pulse Generator where x1 = 1uS, x10=10uS, etc.</Description>
+				<Visibility>Guru</Visibility>
+				<EnumEntry Name="x1uS">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="x10uS">
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="x100uS">
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="x1000uS">
+					<Value>3</Value>
+				</EnumEntry>
+				<pValue>PulseGenGranularityReg</pValue>
+			</Enumeration>
+			<IntReg Name="PulseGenGranularityReg">
+				<Address>0x00000544</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<Integer Name="PulseGenWidth">
+				<ToolTip>This feature sets the pulse width of the Pulse Generator in microseconds.</ToolTip>
+				<Description>This feature sets the pulse width of the Pulse Generator in microseconds.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>PulseGenWidthVal</pValue>
+				<pMin>PulseGenWidthMin</pMin>
+				<pMax>PulseGenWidthMax</pMax>
+				<pInc>PulseGenInc</pInc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="PulseGenWidthReg">
+				<Address>0x00000548</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>PulseGenGranularityReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntConverter Name="PulseGenWidthVal">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<FormulaTo>FROM/(10**(VAR_PULSEGEN_GRAN))</FormulaTo>
+				<FormulaFrom>TO*(10**(VAR_PULSEGEN_GRAN))</FormulaFrom>
+				<pValue>PulseGenWidthReg</pValue>
+				<Slope>Varying</Slope>
+			</IntConverter>
+			<Integer Name="PulseGenPeriod">
+				<ToolTip>This feature sets the pulse period of the Pulse Generator in microseconds</ToolTip>
+				<Description>This feature sets the pulse period of the Pulse Generator in microseconds</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>PulseGenPeriodVal</pValue>
+				<pMin>PulseGenPeriodMin</pMin>
+				<pMax>PulseGenPeriodMax</pMax>
+				<pInc>PulseGenInc</pInc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="PulseGenPeriodReg">
+				<Address>0x0000054C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>PulseGenGranularityReg</pInvalidator>
+
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<IntConverter Name="PulseGenPeriodVal">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<FormulaTo>FROM/(10**(VAR_PULSEGEN_GRAN))</FormulaTo>
+				<FormulaFrom>TO*(10**(VAR_PULSEGEN_GRAN))</FormulaFrom>
+				<pValue>PulseGenPeriodReg</pValue>
+				<Slope>Varying</Slope>
+			</IntConverter>
+			<IntSwissKnife Name="PulseGenPeriodMin">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<Formula>2*10**(VAR_PULSEGEN_GRAN)</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="PulseGenWidthMin">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<Formula>10**(VAR_PULSEGEN_GRAN)</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="PulseGenInc">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<Formula>10**(VAR_PULSEGEN_GRAN)</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="PulseGenWidthMax">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<Formula>10**(VAR_PULSEGEN_GRAN)*524287</Formula>
+			</IntSwissKnife>
+			<IntSwissKnife Name="PulseGenPeriodMax">
+				<pVariable Name="VAR_PULSEGEN_GRAN">PulseGenGranularityReg</pVariable>
+				<Formula>10**(VAR_PULSEGEN_GRAN)*1048575</Formula>
+			</IntSwissKnife>
+			<Integer Name="PulseGenNumPulses">
+				<ToolTip>This feature sets the number of pulses to be generated by the Pulse Generator, value of 65536 means continuous mode</ToolTip>
+				<Description>This feature sets the number of pulses to be generated by the Pulse Generator, value of 65536 means continuous mode</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>PulseGenNumPulsesReg</pValue>
+				<Min>1</Min>
+				<Max>65536</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="PulseGenNumPulsesReg">
+				<Address>0x00000550</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Boolean Name="PulseGenEnable">
+				<ToolTip>This feature enables the Pulse Generator. The pulse generator output can be mapped to the OUT1 or OUT2 output signals.</ToolTip>
+				<Description>This feature enables the Pulse Generator. The pulse generator output can be mapped to the OUT1 or OUT2 output signals.</Description>
+				<Visibility>Guru</Visibility>
+				<pValue>PulseGenEnableReg</pValue>
+			</Boolean>
+			<IntReg Name="PulseGenEnableReg">
+				<Address>0x00000554</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			
+		</Group>
+
+
+
+		<Group Comment="DataCorrection">
+			<Category Name="DataCorrection">
+				<DisplayName>图像校正</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<!-- <pFeature>LUTEnable</pFeature> -->
+				<pFeature>BadPixelCorrection</pFeature>
+				<pFeature>PRNUCorrection</pFeature>
+				<pFeature>Clahe</pFeature>
+				<pFeature>Sharpen</pFeature>
+				<pFeature>NegativeImage</pFeature>
+				<pFeature>BitShift</pFeature>
+				<pFeature>ChannelCorrection</pFeature>
+				<pFeature>BackGoundCorrection</pFeature>
+				<pFeature>BackGoundCorrectionSave</pFeature>
+				<pFeature>FPNEnable</pFeature>
+			</Category>
+
+
+			<Integer Name="Clahe">
+				<ToolTip>Clahe</ToolTip>
+				<Description>Clahe</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>ClaheReg</pValue>
+				<Min>0</Min>
+				<Max>100</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="ClaheReg">
+				<Address>0x00000200</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Integer Name="Sharpen">
+				<ToolTip>Sharpen</ToolTip>
+				<Description>Sharpen</Description>
+				<DisplayName>图像锐化</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>SharpenReg</pValue>
+				<Min>0</Min>
+				<Max>100</Max>
+				<Inc>1</Inc>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntReg Name="SharpenReg">
+				<Address>0x00000210</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<Enumeration Name="LUTEnable">
+				<ToolTip>This feature activates the selected LUT.</ToolTip>
+				<Description>This feature activates the selected LUT.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<EnumEntry Name="Off">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="LUT1">
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="LUT2">
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="LUT3">
+					<Value>3</Value>
+				</EnumEntry>
+				<EnumEntry Name="LUT4">
+					<Value>4</Value>
+				</EnumEntry>
+				<pValue>LUTEnableReg</pValue>
+			</Enumeration>
+			<IntReg Name="LUTEnableReg">
+				<Address>0x00000114</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>UserSetLoadReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<Enumeration Name="BadPixelCorrection">
+				<ToolTip>This feature enables Bad Pixel Correction.</ToolTip>
+				<Description>This feature enables Bad Pixel Correction.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<EnumEntry Name="Off">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="On">
+					<Value>1</Value>
+				</EnumEntry>
+				<pValue>BadPixelCorrectionReg</pValue>
+			</Enumeration>
+			<IntReg Name="BadPixelCorrectionReg">
+				<Address>0x0000011C</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<Enumeration Name="PRNUCorrection">
+				<ToolTip>This feature enables PRNU Correction.</ToolTip>
+				<Description>This feature enables PRNU Correction.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<EnumEntry Name="Off">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="On">
+					<Value>1</Value>
+				</EnumEntry>
+				<pValue>PRNUCorrectionReg</pValue>
+			</Enumeration>
+			<IntReg Name="PRNUCorrectionReg">
+				<Address>0x00000170</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+
+			<Boolean Name="NegativeImage">
+				<ToolTip>This feature inverts the image from positive to negative.</ToolTip>
+				<Description>This feature inverts the image from positive to negative.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>NegativeImageReg</pValue>
+			</Boolean>
+			<IntReg Name="NegativeImageReg">
+				<Address>0x00000128</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+
+			<Enumeration Name="BitShift">
+				<ToolTip>This feature selects the number of bits to shift in the data output.</ToolTip>
+				<Description>This feature selects the number of bits to shift in the data output.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<EnumEntry Name="NoShift">
+					<Value>0</Value>
+				</EnumEntry>
+				<EnumEntry Name="OneBitRight">
+					<Value>1</Value>
+				</EnumEntry>
+				<EnumEntry Name="TwoBitsRight">
+					<Value>2</Value>
+				</EnumEntry>
+				<EnumEntry Name="ThreeBitsRight">
+					<Value>3</Value>
+				</EnumEntry>
+				<EnumEntry Name="FourBitsRight">
+					<Value>4</Value>
+				</EnumEntry>
+				<EnumEntry Name="FiveBitsRight">
+					<Value>5</Value>
+				</EnumEntry>
+				<EnumEntry Name="SixBitsRight">
+					<Value>6</Value>
+				</EnumEntry>
+				<EnumEntry Name="SevenBitsRight">
+					<Value>7</Value>
+				</EnumEntry>
+				<EnumEntry Name="OneBitLeft">
+					<Value>9</Value>
+				</EnumEntry>
+				<EnumEntry Name="TwoBitsLeft">
+					<Value>10</Value>
+				</EnumEntry>
+				<EnumEntry Name="ThreeBitsLeft">
+					<Value>11</Value>
+				</EnumEntry>
+				<EnumEntry Name="FourBitsLeft">
+					<Value>12</Value>
+				</EnumEntry>
+				<EnumEntry Name="FiveBitsLeft">
+					<Value>13</Value>
+				</EnumEntry>
+				<EnumEntry Name="SixBitsLeft">
+					<Value>14</Value>
+				</EnumEntry>
+				<EnumEntry Name="SevenBitsLeft">
+					<Value>15</Value>
+				</EnumEntry>
+				<pValue>BitShiftReg</pValue>
+			</Enumeration>
+			<IntReg Name="BitShiftReg">
+				<Address>0x00000158</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>WriteThrough</Cachable>
+				<pInvalidator>UserSetLoadReg</pInvalidator>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+			<!--ChannelCorrection-->
+			<Command NameSpace="Standard" Name="ChannelCorrection">
+				<ToolTip>ChannelCorrection</ToolTip>
+				<Description>ChannelCorrection</Description>
+				<DisplayName>ChannelCorrection</DisplayName>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>ChannelCorrectionReg</pValue>
+				<CommandValue>0x1</CommandValue>
+			</Command>
+			<IntReg Name="ChannelCorrectionReg" NameSpace="Standard">
+				<Address>0x00000220</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<!--BackGoundCorrection-->
+			<Command NameSpace="Standard" Name="BackGoundCorrection">
+				<ToolTip>BackGoundCorrection</ToolTip>
+				<Description>BackGoundCorrection</Description>
+				<DisplayName>BackGoundCorrection</DisplayName>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>BackGoundCorrectionReg</pValue>
+				<CommandValue>0x1</CommandValue>
+			</Command>
+			<IntReg Name="BackGoundCorrectionReg" NameSpace="Standard">
+				<Address>0x00000230</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+			<!--BackGoundCorrectionSave-->
+			<Command NameSpace="Standard" Name="BackGoundCorrectionSave">
+				<ToolTip>BackGoundCorrectionSave</ToolTip>
+				<Description>BackGoundCorrectionSave</Description>
+				<DisplayName>BackGoundCorrectionSave</DisplayName>
+				<ImposedAccessMode>RW</ImposedAccessMode>
+				<pValue>BackGoundCorrectionSaveReg</pValue>
+				<CommandValue>0x1</CommandValue>
+			</Command>
+			<IntReg Name="BackGoundCorrectionSaveReg" NameSpace="Standard">
+				<Address>0x00000234</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>				
+			<!--FPNEnable-->
+			<Boolean Name="FPNEnable">
+				<ToolTip>FPNEnable</ToolTip>
+				<Description>FPNEnable</Description>
+				<Visibility>Beginner</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>FPNEnableReg</pValue>
+			</Boolean>
+			<IntReg Name="FPNEnableReg" NameSpace="Standard">
+				<Address>0x00000240</Address>
+				<Length>4</Length>
+				<AccessMode>RW</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>	
+
+		</Group>
+		<Group Comment="AutoGainAndAutoExposure">
+			<Category Name="AutoGainAndAutoExposure">
+				<DisplayName>自动控制</DisplayName>
+				<Visibility>Beginner</Visibility>
+				<pFeature>Control</pFeature>
+				<pFeature>Status</pFeature>
+			</Category>
+			<Group Comment="Control">
+				<Category Name="Control">
+				<DisplayName>控制栏</DisplayName>
+				<Visibility>Beginner</Visibility>
+					<pFeature>GainAuto</pFeature>
+					<pFeature>AgcGainMin</pFeature>
+					<pFeature>AgcGainMax</pFeature>
+					<pFeature>ExposureAuto</pFeature>
+					<pFeature>AecExposureMin</pFeature>
+					<pFeature>AecExposureMax</pFeature>
+					<pFeature>AgcAecLuminanceLevel</pFeature>
+					<pFeature>AgcAecLuminanceType</pFeature>
+					<pFeature>AgcAecSpeed</pFeature>
+				</Category>
+
+				<Enumeration Name="GainAuto" NameSpace="Standard">
+					<ToolTip>Sets the automatic gain control (AGC) mode.</ToolTip>
+					<Description>Sets the automatic gain control (AGC) mode. The exact algorithm used to implement AGC is device-specific.</Description>
+				<DisplayName>自动增益开关</DisplayName>
+				<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<EnumEntry Name="Off" NameSpace="Standard">
+						<ToolTip>Gain is User controlled using Gain.</ToolTip>
+						<Description>Gain is User controlled using Gain.</Description>
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="Continuous" NameSpace="Standard">
+						<ToolTip>Gain is constantly adjusted by the device.</ToolTip>
+						<Description>Gain is constantly adjusted by the device.</Description>
+						<Value>1</Value>
+					</EnumEntry>
+					<pValue>AgcEnableReg</pValue>
+				</Enumeration>
+				<IntReg Name="AgcEnableReg">
+					<Address>0x00000144</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+				<Float Name="AgcGainMin" NameSpace="Custom">
+					<ToolTip>This feature sets the minimum Digital Gain value for the AGC mode.</ToolTip>
+					<Description>This feature sets the minimum Digital Gain value for the AGC mode.</Description>
+				<DisplayName>自动增益下限</DisplayName>
+				<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>AgcGainMinReg</pValue>
+					<Min>0.0</Min>
+					<pMax>AgcGainMaxReg</pMax>
+					<Inc>0.1</Inc>
+					<Unit>dB</Unit>
+					<Representation>Linear</Representation>
+				</Float>
+				<FloatReg Name="AgcGainMinReg">
+					<Address>0x00000150</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Endianess>LittleEndian</Endianess>
+				</FloatReg>
+
+				<Float Name="AgcGainMax" NameSpace="Custom">
+					<ToolTip>This feature sets the maximum Digital Gain value for the AGC mode.</ToolTip>
+					<Description>This feature sets the maximum Digital Gain value for the AGC mode.</Description>
+				<DisplayName>自动增益上限</DisplayName>
+				<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>AgcGainMaxReg</pValue>
+					<pMin>AgcGainMinReg</pMin>
+					<Max>24.000</Max>
+					<Inc>0.01</Inc>
+					<Unit>dB</Unit>
+					<Representation>Linear</Representation>
+				</Float>
+				<FloatReg Name="AgcGainMaxReg">
+					<Address>0x00000154</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Endianess>LittleEndian</Endianess>
+				</FloatReg>
+
+				<Enumeration Name="ExposureAuto" NameSpace="Standard">
+					<ToolTip>Sets the automatic exposure control (AEC) mode.</ToolTip>
+					<Description>Sets the automatic exposure control (AEC) mode.</Description>
+					<DisplayName>自动曝光开关</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<EnumEntry Name="Off" NameSpace="Standard">
+						<ToolTip>Exposure duration is user controlled using ExposureTime.</ToolTip>
+						<Description>Exposure duration is user controlled using ExposureTime.</Description>
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="Continuous" NameSpace="Standard">
+						<ToolTip>Exposure duration is constantly controlled by the camera</ToolTip>
+						<Description>Exposure duration is constantly controlled by the camer</Description>
+						<Value>1</Value>
+					</EnumEntry>
+					<pValue>AecEnableReg</pValue>
+				</Enumeration>
+				<IntReg Name="AecEnableReg">
+					<Address>0x00000140</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+				<Float Name="AecExposureMin">
+					<ToolTip>This feature sets the minimum exposure time value for the AEC in microseconds.</ToolTip>
+					<Description>This feature sets the minimum exposure time value for the AEC in microseconds.</Description>
+					<DisplayName>自动曝光下限</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>AecExposureMinReg</pValue>
+					<pMin>ExposureTimeMinmumReg</pMin>
+					<pMax>ExposureTimeMaxmumReg</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Float>
+				<FloatReg Name="AecExposureMinReg">
+					<Address>0x00000058</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>AecEnableReg</pInvalidator>
+					<pInvalidator>AecExposureMaxReg</pInvalidator>
+					<Endianess>LittleEndian</Endianess>
+				</FloatReg>
+
+				<Float Name="AecExposureMax">
+					<ToolTip>This feature sets the maximum exposure time value for the AEC in microseconds.</ToolTip>
+					<Description>This feature sets the maximum exposure time value for the AEC in microseconds.</Description>
+					<DisplayName>自动曝光上限</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>AecExposureMaxReg</pValue>
+					<pMin>AecExposureMinReg</pMin>
+					<pMax>ExposureTimeMaxmumReg</pMax>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Float>
+				<FloatReg Name="AecExposureMaxReg">
+					<Address>0x0000005C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<pInvalidator>FixedFramePeriodEnableReg</pInvalidator>
+					<pInvalidator>FixedFramePeriodValueReg</pInvalidator>
+					<pInvalidator>WidthReg</pInvalidator>
+					<pInvalidator>HeightReg</pInvalidator>
+					<Endianess>LittleEndian</Endianess>
+				</FloatReg>
+
+				<Integer Name="AgcAecLuminanceLevel">
+					<ToolTip>This feature sets the desired luminance level to be maintained during AGC or AEC.</ToolTip>
+					<Description>This feature sets the desired luminance level to be maintained during AGC or AEC.</Description>
+					<DisplayName>自动控制亮度阈值</DisplayName>
+					<Visibility>Beginner</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>AgcAecLuminanceLevelReg</pValue>
+					<Min>1</Min>
+					<Max>100</Max>
+					<Inc>1</Inc>
+					<Representation>Linear</Representation>
+				</Integer>
+				<IntReg Name="AgcAecLuminanceLevelReg">
+					<Address>0x00000148</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+				<Enumeration Name="AgcAecLuminanceType">
+					<ToolTip>This feature sets the luminance mode to be used during AGC or AEC.</ToolTip>
+					<Description>This feature sets the luminance mode to be used during AGC or AEC.</Description>
+					<Visibility>Guru</Visibility>
+					<Streamable>Yes</Streamable>
+					<EnumEntry Name="Average">
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="Peak">
+						<Value>1</Value>
+					</EnumEntry>
+					<pValue>AgcAecLuminanceTypeReg</pValue>
+				</Enumeration>
+				<IntReg Name="AgcAecLuminanceTypeReg">
+					<Address>0x0000014C</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+
+				<Enumeration Name="AgcAecSpeed">
+					<ToolTip>This feature controls the speed to be used during AGC or AEC where x1=slowest and x4=fastest.</ToolTip>
+					<Description>This feature controls the speed to be used during AGC or AEC where x1=slowest and x4=fastest.</Description>
+					<Visibility>Guru</Visibility>
+					<Streamable>Yes</Streamable>
+					<EnumEntry Name="x1">
+						<Value>0</Value>
+					</EnumEntry>
+					<EnumEntry Name="x2">
+						<Value>1</Value>
+					</EnumEntry>
+					<EnumEntry Name="x3">
+						<Value>2</Value>
+					</EnumEntry>
+					<EnumEntry Name="x4">
+						<Value>3</Value>
+					</EnumEntry>
+					<pValue>AgcAecSpeedReg</pValue>
+				</Enumeration>
+				<IntReg Name="AgcAecSpeedReg">
+					<Address>0x00000164</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>WriteThrough</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>			
+				
+			</Group>
+			<Group Comment="Status">
+				<Category Name="Status">
+				<DisplayName>状态栏</DisplayName>
+				<Visibility>Beginner</Visibility>
+					<pFeature>AgcGainCurrentValue</pFeature>
+					<pFeature>AgcGainCurrentValueRaw</pFeature>
+					<pFeature>AgcMinLimitReachedExpr</pFeature>
+					<pFeature>AgcMaxLimitReachedExpr</pFeature>
+					<pFeature>IntCurrentExposureTimeExpr</pFeature>
+					<pFeature>AecMinLimitReachedExpr</pFeature>
+					<pFeature>AecMaxLimitReachedExpr</pFeature>
+					<pFeature>CurrentAvgOrPeakLuminanceExpr</pFeature>
+					<pFeature>AgcAecStatus</pFeature>
+				</Category>
+			</Group>
+
+			<Float Name="AgcGainCurrentValue" NameSpace="Custom">
+				<ToolTip>This feature displays the current value of Digital Gain, calculated by the camera in AGC mode.</ToolTip>
+				<Description>This feature displays the current value of Digital Gain, calculated by the camera in AGC mode.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AgcGainCurrentValueExpr</pValue>
+				<Min>0.0</Min>
+				<Max>24.0</Max>
+				<Unit>dB</Unit>
+				<Representation>Linear</Representation>
+			</Float>
+			<Integer Name="AgcGainCurrentValueRaw">
+				<ToolTip>This feature sets the maximum Digital Gain value for the AGC mode in RAW units.</ToolTip>
+				<Description>This feature sets the maximum Digital Gain value for the AGC mode in RAW units.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AgcGainCurrentValueRawExpr</pValue>
+				<Min>0</Min>
+				<Max>480</Max>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="AgcGainCurrentValueRawExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>(AGC_AEC_STATUS &amp; 0xFFF)</Formula>
+			</IntSwissKnife>
+			<SwissKnife Name="AgcGainCurrentValueExpr">
+				<pVariable Name="AGC_GAIN_RAW_VALUE">AgcGainCurrentValueRawExpr</pVariable>
+				<Formula>(AGC_GAIN_RAW_VALUE/10)</Formula>
+			</SwissKnife>
+
+			<Integer Name="CurrentAvgOrPeakLuminance">
+				<ToolTip>This feature returns the current average or peak luminance depending on the AgcAecLuminanceType mode.</ToolTip>
+				<Description>This feature returns the current average or peak luminance depending on the AgcAecLuminanceType mode.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>CurrentAvgOrPeakLuminanceExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="CurrentAvgOrPeakLuminanceExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>((AGC_AEC_STATUS&gt;&gt;12)&amp;0xFFF)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AgcMinLimitReached">
+				<ToolTip>This feature returns whether or not the minimum digital gain limit was reached during AGC operation.</ToolTip>
+				<Description>This feature returns whether or not the minimum digital gain limit was reached during AGC operation</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AgcMinLimitReachedExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="AgcMinLimitReachedExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>((AGC_AEC_STATUS &amp; 0x1000000) &gt;&gt; 24)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AgcMaxLimitReached">
+				<ToolTip>This feature returns whether or not the maximum digital gain limit was reached during AGC operation.</ToolTip>
+				<Description>This feature returns whether or not the maximum digital gain limit was reached during AGC operation</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AgcMaxLimitReachedExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="AgcMaxLimitReachedExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>((AGC_AEC_STATUS &amp; 0x2000000) &gt;&gt; 25)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AecExposureCurrentValue">
+				<ToolTip>This feature displays the current value of Exposure in microseconds, calculated by the camera in AGC mode.</ToolTip>
+				<Description>This feature displays the current value of Exposure in microseconds, calculated by the camera in AGC mode.</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>IntCurrentExposureTimeExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+
+			<Integer Name="AecMinLimitReached">
+				<ToolTip>This feature returns whether or not the minimum exposure limit was reached during AEC operation.</ToolTip>
+				<Description>This feature returns whether or not the minimum exposure limit was reached during AEC operation</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AecMinLimitReachedExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="AecMinLimitReachedExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>((AGC_AEC_STATUS &amp; 0x10000000) &gt;&gt; 28)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AecMaxLimitReached">
+				<ToolTip>This feature returns whether or not the maximum exposure limit was reached during AEC operation.</ToolTip>
+				<Description>This feature returns whether or not the maximum exposure limit was reached during AEC operation</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AecMaxLimitReachedExpr</pValue>
+				<Representation>Linear</Representation>
+			</Integer>
+			<IntSwissKnife Name="AecMaxLimitReachedExpr">
+				<pVariable Name="AGC_AEC_STATUS">AgcAecStatusReg</pVariable>
+				<Formula>((AGC_AEC_STATUS &amp; 0x20000000) &gt;&gt; 29)</Formula>
+			</IntSwissKnife>
+
+			<Integer Name="AgcAecStatus">
+				<ToolTip>This feature displays the value of AgcAecStatus register</ToolTip>
+				<Description>This feature displays the value of AgcAecStatus register</Description>
+				<Visibility>Guru</Visibility>
+				<Streamable>Yes</Streamable>
+				<pValue>AgcAecStatusReg</pValue>
+				<Representation>HexNumber</Representation>
+			</Integer>
+			<IntReg Name="AgcAecStatusReg">
+				<Address>0x000060A0</Address>
+				<Length>4</Length>
+				<AccessMode>RO</AccessMode>
+				<pPort>Device</pPort>
+				<Cachable>NoCache</Cachable>
+				<PollingTime>1000</PollingTime>
+				<Sign>Unsigned</Sign>
+				<Endianess>LittleEndian</Endianess>
+			</IntReg>
+
+		</Group>
+
+
+
+
+		<Group Comment="SubCategories">
+			<Group Comment="Vendor_Specific">
+				<Category Name="Vendor_Specific" NameSpace="Standard">
+					<DisplayName>Vendor_Specific</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>ATC</pFeature>
+					<pFeature>STATUS</pFeature>
+					<pFeature>SELFCHECK_STATUS</pFeature>
+					<pFeature>RESET</pFeature>
+				</Category>
+			</Group>	
+
+			<Group Comment="ATC">
+				<Category Name="ATC" NameSpace="Standard">
+					<DisplayName>ATC</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>ATC_ENABLE</pFeature>
+					<pFeature>TargetTemprature</pFeature>
+					<pFeature>TempratureMode</pFeature>
+				</Category>
+				<!--ATC_ENABLE-->
+				<Enumeration Name="ATC_ENABLE">
+					<ToolTip>Auto temperature controller mode.</ToolTip>
+					<Description>ATC_ENABLE</Description>
+					<DisplayName>ATC_ENABLE</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RW</ImposedAccessMode>
+					<EnumEntry Name="off">
+						<DisplayName>off</DisplayName>
+						<Value>0x00</Value>
+					</EnumEntry>
+					<EnumEntry Name="on">
+						<DisplayName>on</DisplayName>
+						<Value>0x02</Value>
+					</EnumEntry>
+					<pValue>ATC_ENABLEReg</pValue>
+				</Enumeration>
+				<IntReg Name="ATC_ENABLEReg" NameSpace="Standard">
+					<Address>0x00000650</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+				<!--TargetTemprature-->
+				<Float NameSpace="Standard" Name="TargetTemprature">
+					<ToolTip>Auto temperature controller's target tempertature</ToolTip>
+					<Description>TargetTemprature</Description>
+					<DisplayName>TargetTemprature</DisplayName>
+					<ImposedAccessMode>RW</ImposedAccessMode>
+					<pValue>TargetTempratureReg</pValue>
+				</Float>
+				<FloatReg Name="TargetTempratureReg" NameSpace="Standard">
+					<Address>0x00000654</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<Endianess>LittleEndian</Endianess>
+				</FloatReg>
+				<!--TempratureMode-->
+				<Enumeration Name="TempratureMode">
+					<ToolTip>Auto temperature controller mode.</ToolTip>
+					<Description>TempratureMode</Description>
+					<DisplayName>TempratureMode</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RW</ImposedAccessMode>
+					<EnumEntry Name="manual">
+						<DisplayName>off</DisplayName>
+						<Value>0x00</Value>
+					</EnumEntry>
+					<EnumEntry Name="auto">
+						<DisplayName>on</DisplayName>
+						<Value>0x01</Value>
+					</EnumEntry>
+					<pValue>TempratureModeReg</pValue>
+				</Enumeration>
+				<IntReg Name="TempratureModeReg" NameSpace="Standard">
+					<Address>0x00000658</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+			</Group>
+
+			<Group Comment="STATUS">
+				<Category Name="STATUS" NameSpace="Standard">
+					<DisplayName>STATUS</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>SENSOR_MODE</pFeature>
+				</Category>
+				<!--ATCMode-->
+				<Enumeration Name="SENSOR_MODE" NameSpace="Standard">
+					<ToolTip>SENSOR_MODE</ToolTip>
+					<Description>SENSOR_MODE</Description>
+					<DisplayName>SENSOR_MODE</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<EnumEntry Name="Sensor_Mode_IWR">
+						<DisplayName>Sensor_Mode_IWR</DisplayName>
+						<Value>0x00</Value>
+					</EnumEntry>
+					<EnumEntry Name="Sensor_Mode_ITR">
+						<DisplayName>Sensor_Mode_ITR</DisplayName>
+						<Value>0x01</Value>
+					</EnumEntry>
+					<pValue>SENSOR_MODEReg</pValue>
+				</Enumeration>
+				<IntReg Name="SENSOR_MODEReg" NameSpace="Standard">
+					<Address>0x00000628</Address>
+					<Length>4</Length>
+					<AccessMode>RW</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<PollingTime>500</PollingTime>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+			</Group>
+
+			<Group Comment="SELFCHECK_STATUS">
+				<Category Name="SELFCHECK_STATUS">
+					<!-- <pFeature>Sensor_Communication</pFeature> -->
+					<!-- <pFeature>Sensor_Synword</pFeature> -->
+					<pFeature>Core_Voltage</pFeature>
+					<pFeature>FPGA_Communication</pFeature>
+					<pFeature>check_status</pFeature>
+				</Category>
+
+				<IntSwissKnife Name="Sensor_Communication">
+					<pVariable Name="CHECK_STATUS">check_statusReg</pVariable>
+					<Formula>((CHECK_STATUS&gt;&gt;0)&amp;0x1)</Formula>
+				</IntSwissKnife>
+
+				<IntSwissKnife Name="Sensor_Synword">
+					<pVariable Name="CHECK_STATUS">check_statusReg</pVariable>
+					<Formula>((CHECK_STATUS&gt;&gt;1)&amp;0x1)</Formula>
+				</IntSwissKnife>
+
+				<IntSwissKnife Name="Core_Voltage">
+					<pVariable Name="CHECK_STATUS">check_statusReg</pVariable>
+					<Formula>((CHECK_STATUS&gt;&gt;2)&amp;0x1)</Formula>
+				</IntSwissKnife>
+
+				<IntSwissKnife Name="FPGA_Communication">
+					<pVariable Name="CHECK_STATUS">check_statusReg</pVariable>
+					<Formula>((CHECK_STATUS&gt;&gt;3)&amp;0x1)</Formula>
+				</IntSwissKnife>
+
+				<Integer Name="check_status">
+					<ToolTip>check_status</ToolTip>
+					<Description>check_status</Description>
+					<Visibility>Guru</Visibility>
+					<Streamable>Yes</Streamable>
+					<pValue>check_statusReg</pValue>
+					<Representation>HexNumber</Representation>
+				</Integer>
+				<IntReg Name="check_statusReg">
+					<Address>0x00000624</Address>
+					<Length>4</Length>
+					<AccessMode>RO</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<PollingTime>1000</PollingTime>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+			</Group>
+
+			<Group Comment="RESET">
+				<Category Name="RESET" NameSpace="Standard">
+					<DisplayName>RESET</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>RO</ImposedAccessMode>
+					<pFeature>DEVICE_RESET</pFeature>
+				</Category>
+				<!--DEVICE_RESET-->
+				<Command NameSpace="Standard" Name="DEVICE_RESET">
+					<ToolTip>DEVICE_RESET.</ToolTip>
+					<Description>DEVICE_RESET</Description>
+					<DisplayName>DEVICE_RESET</DisplayName>
+					<Visibility>Guru</Visibility>
+					<ImposedAccessMode>WO</ImposedAccessMode>
+					<pValue>DEVICE_RESETReg</pValue>
+					<CommandValue>0xDEADBEEF</CommandValue>
+				</Command>
+				<IntReg Name="DEVICE_RESETReg" NameSpace="Standard">
+					<Address>0x0000061C</Address>
+					<Length>4</Length>
+					<AccessMode>WO</AccessMode>
+					<pPort>Device</pPort>
+					<Cachable>NoCache</Cachable>
+					<Sign>Unsigned</Sign>
+					<Endianess>LittleEndian</Endianess>
+				</IntReg>
+			</Group>
+		</Group>
+
+
+
+	</Group>
+	<!-- Device -->
+	<Port Name="Device">
+		<ToolTip>Port giving access to the device.</ToolTip>
+		<Visibility>Invisible</Visibility>
+	</Port>
+</RegisterDescription>
